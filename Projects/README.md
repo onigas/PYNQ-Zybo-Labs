@@ -15,7 +15,7 @@ The **13 project ideas** are listed below. Each detailed page prioritizes a **sp
 | HW-04 | [FFT Accelerator — Adam Taylor MZ448](Details/HW-04.md) | PYNQ-Z2 | To be verified |
 | HW-05 | [PS-Controlled Audio Processing](Details/HW-05.md) | PYNQ-Z2 / Zybo Legacy | Not yet possible |
 | HW-06 | [Sobel Edge Detection Accelerator](Details/HW-06.md) | Zybo Legacy / PYNQ-Z2 | Possible |
-| HW-07 | [Programmable 2D Convolution Accelerator](Details/HW-07.md) | Zybo Legacy / PYNQ-Z2 | To be verified |
+| HW-07 | [Programmable 2D Convolution Accelerator](Details/HW-07.md) | PYNQ-Z2 | Overlay files confirmed; PYNQ 2.7 test pending |
 | HW-09 | [FPGA Sensor Data Preprocessing](Details/HW-09.md) | Zybo Legacy / PYNQ-Z2 | To be verified |
 | HW-10 | [Real-Time Signal Anomaly Detector](Details/HW-10.md) | Zybo Legacy / PYNQ-Z2 | Not yet possible |
 | HW-11 | [Matrix Operations Accelerator](Details/HW-11.md) | Zybo Legacy / PYNQ-Z2 | Possible |
@@ -42,7 +42,7 @@ For HW-11, use repeated single-MAC calls for matrix–vector operations; batch M
 | HW-04 | [Adam Taylor MZ448 — fft.ipynb, fft.bit, fft.hwh](https://github.com/ATaylorCEngFIET/MZ448/tree/master/Overlay/dsp_class) | Complete source found; test overlay on PYNQ-Z2 before allocation |
 | HW-05 | [PYNQ official documentation](https://pynq.readthedocs.io/) | Ready-made board-specific audio notebook and overlay not yet verified |
 | HW-06 | [Sobel Edge Detection and Image Compositing — complete project](https://github.com/Adhiraj4/Sobel-Edge-detection-and-inference-based-Image-Compositing-using-Vitis-HLS-for-Pynq-Z2-FPGA) | Concrete PYNQ-Z2 Sobel project with notebook and precompiled overlay |
-| HW-07 | [Pieter Berteloot — Sharpening project](https://github.com/Pieter-Berteloot/PYNQ_Projects/tree/master/Sharpening) | A specific example exists, but programmable coefficient support is unverified |
+| HW-07 | [DhruvDes — Convolution Accelerator for PYNQ-Z2](https://github.com/DhruvDes/Convoloution_ACC/tree/main/sw/Demo) | Notebook, matching BIT/HWH and images available; PYNQ 2.7 test pending |
 | HW-09 | [Lab03 — XADC data logging and monitoring](../../Lab03/README.md) | Available laboratory notebook (PS measurements), hardware acceleration needs a verified compatible path |
 
 ## General Project Guidelines
