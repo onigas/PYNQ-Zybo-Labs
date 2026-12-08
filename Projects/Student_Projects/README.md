@@ -15,4 +15,4 @@ Each project is credited to its original author. Original files are intended to 
 
 ## Archive status
 
-This index records the first four submissions. **Import is partial and in progress on the review branch; do not merge until missing files have been assessed.** Additional student projects may be added. The copied/not-copied counts above are checked against the original repositories.
+This index records the first four submissions. **The archive is partial; missing original files are listed above.** Additional student projects may be added. The copied/not-copied counts above are checked against the original repositories.
