@@ -4,10 +4,10 @@ Student-submitted hardware–software co-design projects for the PYNQ/Zybo cours
 
 | Student | Project | Original GitHub repository | Archive | Notes |
 | --- | --- | --- | --- | --- |
-| Horváth Alpár | HW-11 — Matrix Operations Accelerator | [Source](https://github.com/Alpo96/HW-11-Matrix-Operations-Accelerator-Project) | [Horvath_Alpar_Matrix_Operations](Horvath_Alpar_Matrix_Operations/) | Copied: 3/3 original files (complete) |
-| Karacs Dávid | Real-Time Spectrum Analyzer / Music Visualizer | [Source](https://github.com/Kdavid013/zybo-pynq-music-visualizer) | [Karacs_David_Music_Visualizer](Karacs_David_Music_Visualizer/) | Copied: 4/814 original files; Vivado project artifacts and presentation not yet copied (~223 MB source) |
-| Mashalov Rasulbek | FIR Accelerator Adaptation | [Source](https://github.com/rasuldeb25/dev/tree/main/codesignProject) | [Mashalov_Rasulbek_FIR_Accelerator](Mashalov_Rasulbek_FIR_Accelerator/) | Copied: 1/3 original files; BIT and HWH not yet copied |
-| Makár Péter | HW01 — Calibration | [Source](https://github.com/makarpeter98/hardver_szoftver_hw01) | [Makar_Peter_HW01_Calibration](Makar_Peter_HW01_Calibration/) | Copied: 3/5 original files; PNG and PowerPoint not yet copied |
+| Horváth Alpár | HW-11 — Matrix Operations Accelerator | [Source](https://github.com/Alpo96/HW-11-Matrix-Operations-Accelerator-Project) | [Horvath_Alpar_Matrix_Operations](Horvath_Alpar_Matrix_Operations/) | Verified: 3/3 original files (unchanged) |
+| Karacs Dávid | Real-Time Spectrum Analyzer / Music Visualizer | [Source](https://github.com/Kdavid013/zybo-pynq-music-visualizer) | [Karacs_David_Music_Visualizer](Karacs_David_Music_Visualizer/) | Verified: 814/814 original files, including all tracked Vivado outputs |
+| Mashalov Rasulbek | FIR Accelerator Adaptation | [Source](https://github.com/rasuldeb25/dev/tree/main/codesignProject) | [Mashalov_Rasulbek_FIR_Accelerator](Mashalov_Rasulbek_FIR_Accelerator/) | Verified: 3/3 original files, including BIT and HWH |
+| Makár Péter | HW01 — Calibration | [Source](https://github.com/makarpeter98/hardver_szoftver_hw01) | [Makar_Peter_HW01_Calibration](Makar_Peter_HW01_Calibration/) | Verified: 5/5 original files, including PNG and PowerPoint |
 
 ## Provenance and reuse
 
@@ -15,4 +15,4 @@ Each project is credited to its original author. Original files are intended to 
 
 ## Archive status
 
-This index records the first four submissions. **The archive is partial; missing original files are listed above.** Additional student projects may be added. The copied/not-copied counts above are checked against the original repositories.
+This snapshot contains all **825/825 tracked source files**, verified on 2026-12-08 against the pinned source commits in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). All 11 previously archived student files were already byte-identical; 814 missing files were added. Existing ARCHIVE_PROVENANCE.md files are unchanged. Additional student projects may be added. Verification establishes archive integrity, not hardware functionality. See [IMPORT_VERIFICATION.md](IMPORT_VERIFICATION.md) for permissions, sensitive-file findings, and size checks.

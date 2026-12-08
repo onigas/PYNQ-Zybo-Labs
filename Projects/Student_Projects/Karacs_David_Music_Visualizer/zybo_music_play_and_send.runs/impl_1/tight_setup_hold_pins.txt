@@ -1,0 +1,38 @@
++====================+===================+===================================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                                               |
++====================+===================+===================================================================+
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[30]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[7]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[9]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[2]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[5]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[16]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[31]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[4]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[28]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[20]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[12]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[8]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[22]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[29]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[26]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[27]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[15]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[6]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[24]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[1]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[3]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[21]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[17]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[14]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[25]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[10]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[11]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[18]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[23]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[0]/D             |
+| clk_fpga_1         | clk_fpga_1        | design_1_i/simple_i2s_tx_0/inst/rd_sync_aclk_reg[0]/D             |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[13]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/shift_sample_reg[19]/D            |
+| clk_fpga_0         | clk_fpga_0        | design_1_i/simple_i2s_tx_0/inst/wr_sync_mclk_reg[1]_srl2_srlopt/D |
++--------------------+-------------------+-------------------------------------------------------------------+

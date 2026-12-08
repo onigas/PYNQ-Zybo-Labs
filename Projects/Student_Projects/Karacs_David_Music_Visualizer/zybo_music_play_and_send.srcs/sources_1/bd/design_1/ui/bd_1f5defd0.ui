@@ -1,0 +1,64 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.878191",
+   "Default View_TopLeft":"2646,254",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 10 -x 3430 -y 110 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 10 -x 3430 -y 130 -defaultsOSRD
+preplace port IIC_0_0 -pg 1 -lvl 10 -x 3430 -y 150 -defaultsOSRD
+preplace port btns_4bits -pg 1 -lvl 10 -x 3430 -y 490 -defaultsOSRD
+preplace port port-id_ac_mclk -pg 1 -lvl 10 -x 3430 -y 330 -defaultsOSRD
+preplace port port-id_lrclk_out_0 -pg 1 -lvl 10 -x 3430 -y 870 -defaultsOSRD
+preplace port port-id_sclk_out_0 -pg 1 -lvl 10 -x 3430 -y 850 -defaultsOSRD
+preplace port port-id_sdata_0_out_0 -pg 1 -lvl 10 -x 3430 -y 890 -defaultsOSRD
+preplace portBus dout_0 -pg 1 -lvl 10 -x 3430 -y 960 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 9 -x 3150 -y 210 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 3 -x 850 -y 560 -defaultsOSRD
+preplace inst axis_broadcaster_0 -pg 1 -lvl 4 -x 1180 -y 570 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 9 -x 3150 -y 680 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 2 -x 520 -y 440 -defaultsOSRD
+preplace inst rst_ps7_0_100M -pg 1 -lvl 1 -x 190 -y 580 -defaultsOSRD
+preplace inst axi_mem_intercon -pg 1 -lvl 8 -x 2710 -y 650 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 9 -x 3150 -y 1020 -defaultsOSRD
+preplace inst axis_subset_converter_0 -pg 1 -lvl 5 -x 1510 -y 600 -defaultsOSRD
+preplace inst xfft_0 -pg 1 -lvl 6 -x 1920 -y 660 -defaultsOSRD
+preplace inst xlconstant_1 -pg 1 -lvl 5 -x 1510 -y 740 -defaultsOSRD
+preplace inst axi_dma_1 -pg 1 -lvl 7 -x 2340 -y 670 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 9 -x 3150 -y 490 -defaultsOSRD
+preplace inst simple_i2s_tx_0 -pg 1 -lvl 9 -x 3150 -y 870 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 10 10 680 360 600 670 650 1020 650 1340 680 1670 780 2130 780 2520 800 2880 410 3400
+preplace netloc processing_system7_0_FCLK_CLK1 1 8 2 2910 570 3410
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 10 20 810 NJ 810 NJ 810 NJ 810 NJ 810 NJ 810 NJ 810 NJ 810 2900 580 3390
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 8 370 610 680 660 1030 660 1350 800 1690 790 2140 770 2530 820 2890
+preplace netloc simple_i2s_tx_0_bclk 1 9 1 NJ 850
+preplace netloc simple_i2s_tx_0_lrclk 1 9 1 NJ 870
+preplace netloc simple_i2s_tx_0_sdata 1 9 1 NJ 890
+preplace netloc xlconstant_0_dout 1 5 5 1700 960 NJ 960 NJ 960 NJ 960 3400
+preplace netloc xlconstant_1_dout 1 5 1 1680J 650n
+preplace netloc axi_dma_0_M_AXIS_MM2S 1 3 1 N 550
+preplace netloc axi_dma_0_M_AXI_MM2S 1 3 5 1020J 490 NJ 490 NJ 490 NJ 490 2510
+preplace netloc axi_dma_1_M_AXI_S2MM 1 7 1 2510 580n
+preplace netloc axi_gpio_0_GPIO 1 9 1 N 490
+preplace netloc axi_mem_intercon_M00_AXI 1 8 1 2860 200n
+preplace netloc axis_broadcaster_0_M00_AXIS 1 4 5 1330 840 NJ 840 NJ 840 NJ 840 NJ
+preplace netloc axis_broadcaster_0_M01_AXIS 1 4 1 N 580
+preplace netloc axis_subset_converter_0_M_AXIS 1 5 1 1700 600n
+preplace netloc processing_system7_0_DDR 1 9 1 NJ 110
+preplace netloc processing_system7_0_FIXED_IO 1 9 1 NJ 130
+preplace netloc processing_system7_0_IIC_0 1 9 1 NJ 150
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 9 360 10 NJ 10 NJ 10 NJ 10 NJ 10 NJ 10 NJ 10 NJ 10 3410
+preplace netloc ps7_0_axi_periph_M00_AXI 1 2 1 680 420n
+preplace netloc ps7_0_axi_periph_M01_AXI 1 2 7 670 450 NJ 450 NJ 450 NJ 450 NJ 450 NJ 450 2870J
+preplace netloc ps7_0_axi_periph_M02_AXI 1 2 5 NJ 460 NJ 460 NJ 460 NJ 460 2140
+preplace netloc xfft_0_M_AXIS_DATA 1 6 1 2130 600n
+levelinfo -pg 1 -10 190 520 850 1180 1510 1920 2340 2710 3150 3430
+pagesize -pg 1 -db -bbox -sgen -10 0 3580 1080
+"
+}
+{
+   "da_axi4_cnt":"6",
+   "da_board_cnt":"2",
+   "da_ps7_cnt":"1"
+}
