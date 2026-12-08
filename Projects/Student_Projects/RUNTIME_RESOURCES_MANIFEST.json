@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "purpose": "Additional runtime copies; original submission files and import manifests remain unchanged",
+  "files": [
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Lab06/overlays/lab06.bit",
+      "destination_path": "Projects/Student_Projects/Horvath_Alpar_Matrix_Operations/overlays/lab06.bit",
+      "bytes": 2083852,
+      "sha256": "a7d8b3ce1aba9d0bafd2fefd542e7fde1aaf247f2ef35f7ecb1e7ee8203c637f",
+      "git_blob_sha1": "6114841093b0f8f0305c03405ae1b9fd81d4bc9a"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Lab06/overlays/lab06.hwh",
+      "destination_path": "Projects/Student_Projects/Horvath_Alpar_Matrix_Operations/overlays/lab06.hwh",
+      "bytes": 214371,
+      "sha256": "03d6197072373ece86fb14cbb267ec4a47c307b6ae02f2e44c129c29be60d462",
+      "git_blob_sha1": "6db715b9959c923d7125b1892da1e5df66111183"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Lab06/overlays/lab06_batch.bit",
+      "destination_path": "Projects/Student_Projects/Horvath_Alpar_Matrix_Operations/overlays/lab06_batch.bit",
+      "bytes": 2083852,
+      "sha256": "442900538b9f0b7bbbf5112de34dee831ad7e32e34a47770b3fccc9c71444df5",
+      "git_blob_sha1": "684db2b96adb4b3b28a5c0c4b15ff5d78b985f46"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Lab06/overlays/lab06_batch.hwh",
+      "destination_path": "Projects/Student_Projects/Horvath_Alpar_Matrix_Operations/overlays/lab06_batch.hwh",
+      "bytes": 215847,
+      "sha256": "4c9d84bc214e055cb36f6369dfeb8cfbd45381ace49a910a35299d140e57a050",
+      "git_blob_sha1": "fc993f0ce4a13740a7b4aa566fc6b27e98a4445b"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Lab06/overlays/lab06.bit",
+      "destination_path": "Projects/Student_Projects/Makar_Peter_HW01_Calibration/overlays/lab06.bit",
+      "bytes": 2083852,
+      "sha256": "a7d8b3ce1aba9d0bafd2fefd542e7fde1aaf247f2ef35f7ecb1e7ee8203c637f",
+      "git_blob_sha1": "6114841093b0f8f0305c03405ae1b9fd81d4bc9a"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Lab06/overlays/lab06.hwh",
+      "destination_path": "Projects/Student_Projects/Makar_Peter_HW01_Calibration/overlays/lab06.hwh",
+      "bytes": 214371,
+      "sha256": "03d6197072373ece86fb14cbb267ec4a47c307b6ae02f2e44c129c29be60d462",
+      "git_blob_sha1": "6db715b9959c923d7125b1892da1e5df66111183"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Projects/Student_Projects/Mashalov_Rasulbek_FIR_Accelerator/fir_accel_adaptation/fir_accel2.bit",
+      "destination_path": "Projects/Student_Projects/Mashalov_Rasulbek_FIR_Accelerator/fir_accell_adapt_2/fir_accel2.bit",
+      "bytes": 4045676,
+      "sha256": "9c09c1dc1247d7f1a21aa66344c33ad9210e44585f01c642192358de384a2a93",
+      "git_blob_sha1": "b3a053c81ed0ad2917f49ca7f3fffcfd152c442a"
+    },
+    {
+      "source_commit": "384adfac0f4646fe8d1507274ff7d211d211ce2b",
+      "source_path": "Projects/Student_Projects/Mashalov_Rasulbek_FIR_Accelerator/fir_accel_adaptation/fir_accel2.hwh",
+      "destination_path": "Projects/Student_Projects/Mashalov_Rasulbek_FIR_Accelerator/fir_accell_adapt_2/fir_accel2.hwh",
+      "bytes": 300763,
+      "sha256": "177722e37fe604ecad0d09eb95bb2dab1cedb66f07768644359f37a89390ffe8",
+      "git_blob_sha1": "404f571f153f067224538e92e34b316b6fe70fd0"
+    }
+  ]
+}
