@@ -1,0 +1,100 @@
+{
+  "student": "Papp Adam",
+  "received_archive": "PAPP_ADAM_J2TYOO_HW06.zip",
+  "archive_sha256": "8cddc081fdd74923c26a0c6ee4a5312301e3a8cdcce99a9696eb1b663d261b30",
+  "verified_date": "2026-12-08",
+  "original_file_count": 15,
+  "original_bytes": 10006231,
+  "files": [
+    {
+      "path": "base_hw06.bit",
+      "bytes": 4045672,
+      "sha256": "87f711b9c9b70a8018756503cb3b8a44cb5dc1d7a4c0fbaf38023aa81638ceeb",
+      "git_blob_sha1": "5aacaf9306b946cbf0ad818178b0273db349b8ca"
+    },
+    {
+      "path": "base_hw06.hwh",
+      "bytes": 1059008,
+      "sha256": "cfe9391509af69d27e91c8380cbb5c32d2c6079ddb5002cfa4804fffe329fcbd",
+      "git_blob_sha1": "0ed31b4a00274606d368ced6d2b88d4511e1ed4a"
+    },
+    {
+      "path": "Base_Video.ipynb",
+      "bytes": 3154,
+      "sha256": "d11dcea6fa48e4c8499c65c0f05b97d641f4947079ec4e80dc93ddcda15d4753",
+      "git_blob_sha1": "4b7492da65cd3e09d28aea8c05fde81ee6d9dfbf"
+    },
+    {
+      "path": "composting_data.hpp",
+      "bytes": 412312,
+      "sha256": "9102322e8547512404d4420de3e8d493d94dba7b70c2b5509aa4b55e89aa2121",
+      "git_blob_sha1": "427f21fe8898c2ae1531bee1e36b64517864e4d7"
+    },
+    {
+      "path": "Convert_image_2_pixel.ipynb",
+      "bytes": 4846,
+      "sha256": "499eabfd63660c4b8cd1d022a68a34803c81db5e7c9391557269bac16ce256d6",
+      "git_blob_sha1": "39bb5c019aa3b4e2f4565ec95edb923e67924769"
+    },
+    {
+      "path": "happy_overlay.png",
+      "bytes": 38659,
+      "sha256": "2c4689e0768b38dfb63715ae449c58ef5db06e39ac3110b5d30d4672561a2896",
+      "git_blob_sha1": "c4dde1554dfb4f30826c9ea52ebfc9ecc113c9a4"
+    },
+    {
+      "path": "HW06_Presentation.pdf",
+      "bytes": 1984371,
+      "sha256": "4a28a784140f964edc29d1947a2896128fcc0b4d4627c03463c2e6802aec98c8",
+      "git_blob_sha1": "4cc42735abd326abf8b8ac0b1a1435e10b7f87d8"
+    },
+    {
+      "path": "HW06_Sobel.ipynb",
+      "bytes": 59154,
+      "sha256": "902883c1d9cc2f617eb7726f95cadb529717d23afd74ebd94af28f71d4f3c003",
+      "git_blob_sha1": "e093783e413348dc2aa0d54d2249b69f50cf2d59"
+    },
+    {
+      "path": "hw06_sw_hw_benchmark.png",
+      "bytes": 101166,
+      "sha256": "8f26c4a184a0e34a916d113ac195e1aa2da6fdd49ec7a5b4458111eac64b4f46",
+      "git_blob_sha1": "b235fe49c9bfb1efb6216752152e25c5dbf894e1"
+    },
+    {
+      "path": "ps.png",
+      "bytes": 565426,
+      "sha256": "189581da8ceb9dca744695dd631c462b3355546c506ab3d73ad21111960d9a49",
+      "git_blob_sha1": "dd7d7f1f9827768a7110999e2cd020d076b2a268"
+    },
+    {
+      "path": "ps2.png",
+      "bytes": 699779,
+      "sha256": "f0966d7bfad737c66ab21a029bfcb4603972189c1f9cf6c162462930267b762a",
+      "git_blob_sha1": "ab657d504c4d880e6567c3155d9ba0def0d8cbd6"
+    },
+    {
+      "path": "rcd_pipeline.jpg",
+      "bytes": 106181,
+      "sha256": "03f9e7f91110a300bd79d8fb08cae9e7197b303fa9dce32dd02e428137a4e75e",
+      "git_blob_sha1": "4019f48ac5c6535f37c9b5432dbf1ba821c2d45f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2365,
+      "sha256": "6f7b80396f1cc5e9a97d05d832d2543536953338f50095ff1bae221e14ef4df8",
+      "git_blob_sha1": "fa63bcedcb00dfd2b4d589d0f99a218ff36c0fa0"
+    },
+    {
+      "path": "sad_overlay.png",
+      "bytes": 916493,
+      "sha256": "f9eb6557926b587a560ba652e28731ed5b5237742890a384d98b7aac4b7767e3",
+      "git_blob_sha1": "a5d152cbf47d3fdb37506bf02e7473f1b4c248f9"
+    },
+    {
+      "path": "Sobel_top.cpp",
+      "bytes": 7645,
+      "sha256": "0e76bdace9454df1c9b910980b60857f3e8efa2d2ff65a256b423d2228323bad",
+      "git_blob_sha1": "a80bcbf288fe71f0c1b7361a9464e3b608d1fb2e"
+    }
+  ]
+}

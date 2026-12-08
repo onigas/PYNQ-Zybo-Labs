@@ -8,6 +8,7 @@ Student-submitted hardware–software co-design projects for the PYNQ/Zybo cours
 | Karacs Dávid | Real-Time Spectrum Analyzer / Music Visualizer | [Source](https://github.com/Kdavid013/zybo-pynq-music-visualizer) | [Karacs_David_Music_Visualizer](Karacs_David_Music_Visualizer/) | Verified: 814/814 original files, including all tracked Vivado outputs |
 | Mashalov Rasulbek | FIR Accelerator Adaptation | [Source](https://github.com/rasuldeb25/dev/tree/main/codesignProject) | [Mashalov_Rasulbek_FIR_Accelerator](Mashalov_Rasulbek_FIR_Accelerator/) | Verified: 3/3 original files, including BIT and HWH |
 | Makár Péter | HW01 — Calibration | [Source](https://github.com/makarpeter98/hardver_szoftver_hw01) | [Makar_Peter_HW01_Calibration](Makar_Peter_HW01_Calibration/) | Verified: 5/5 original files, including PNG and PowerPoint |
+| Papp Adam | HW-06 — Sobel Edge Detection & Image Compositing | ZIP submission; [reference design](https://github.com/Adhiraj4/Sobel-Edge-detection-and-inference-based-Image-Compositing-using-Vitis-HLS-for-Pynq-Z2-FPGA) | [Papp_Adam_HW06_Sobel](Papp_Adam_HW06_Sobel/) | Verified: 15/15 original files; PYNQ-Z2; [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md) |
 
 ## Provenance and reuse
 
@@ -15,4 +16,6 @@ Each project is credited to its original author. Original files are intended to 
 
 ## Archive status
 
-This snapshot contains all **825/825 tracked source files**, verified on 2026-12-08 against the pinned source commits in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). All 11 previously archived student files were already byte-identical; 814 missing files were added. Existing ARCHIVE_PROVENANCE.md files are unchanged. Additional student projects may be added. Verification establishes archive integrity, not hardware functionality. See [IMPORT_VERIFICATION.md](IMPORT_VERIFICATION.md) for permissions, sensitive-file findings, and size checks.
+The first four GitHub submissions contain all **825/825 tracked source files**, verified on 2026-12-08 against the pinned source commits in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). All 11 previously archived student files were already byte-identical; 814 missing files were added. Existing ARCHIVE_PROVENANCE.md files are unchanged. Additional student projects may be added. Verification establishes archive integrity, not hardware functionality. See [IMPORT_VERIFICATION.md](IMPORT_VERIFICATION.md) for permissions, sensitive-file findings, and size checks.
+
+Papp Adam's ZIP submission adds **15/15 original files**, verified against the supplied archive on 2026-12-08. The collection now contains **840 original student-submission files across five projects**, excluding archive metadata. See its [manifest](Papp_Adam_HW06_Sobel/ARCHIVE_MANIFEST.json) and [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md).
