@@ -100,3 +100,7 @@ Maximum grades on the **1–5 scale** will be agreed after feasibility and compl
 - [Course Lab08 — FPGA BNN inference](../Lab08/README.md)
 
 The links above include **direct implementations** and **broader conceptual resources**. These are distinguished in the individual project pages; they do not imply that a ready-to-use Zybo or PYNQ-Z2 overlay is supplied for each project.
+
+## Student Submissions
+
+Student-submitted projects and their original GitHub sources are collected in [Student_Projects](Student_Projects/README.md). The archive is being assembled incrementally; see individual directories for source files and provenance.
