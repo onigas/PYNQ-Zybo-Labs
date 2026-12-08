@@ -103,4 +103,4 @@ The links above include **direct implementations** and **broader conceptual reso
 
 ## Student Submissions
 
-Student-submitted projects and their original GitHub sources are collected in [Student_Projects](Student_Projects/README.md). The archive is being assembled in a separate review branch; see individual directories for source files and provenance.
+Student-submitted projects and their original GitHub sources are collected in [Student_Projects](Student_Projects/README.md). The archive is being assembled incrementally; see individual directories for source files and provenance.
