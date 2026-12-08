@@ -9,6 +9,7 @@ Student-submitted hardware–software co-design projects for the PYNQ/Zybo cours
 | Mashalov Rasulbek | FIR Accelerator Adaptation | [Source](https://github.com/rasuldeb25/dev/tree/main/codesignProject) | [Mashalov_Rasulbek_FIR_Accelerator](Mashalov_Rasulbek_FIR_Accelerator/) | Verified: 3/3 original files, including BIT and HWH |
 | Makár Péter | HW01 — Calibration | [Source](https://github.com/makarpeter98/hardver_szoftver_hw01) | [Makar_Peter_HW01_Calibration](Makar_Peter_HW01_Calibration/) | Verified: 5/5 original files, including PNG and PowerPoint |
 | Papp Adam | HW-06 — Sobel Edge Detection & Image Compositing | ZIP submission; [reference design](https://github.com/Adhiraj4/Sobel-Edge-detection-and-inference-based-Image-Compositing-using-Vitis-HLS-for-Pynq-Z2-FPGA) | [Papp_Adam_HW06_Sobel](Papp_Adam_HW06_Sobel/) | Verified: 15/15 original files; PYNQ-Z2; [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md) |
+| Fintor Gellert | HW-09 — FPGA Sensor Data Preprocessing & Heterogeneous Benchmarking | 7z submission | [Fintor_Gellert_HW09_Sensor_Preprocessing](Fintor_Gellert_HW09_Sensor_Preprocessing/) | Verified: 31/31 original files; PYNQ-Z2; English/Hungarian notebooks |
 
 ## Provenance and reuse
 
@@ -18,4 +19,6 @@ Each project is credited to its original author. Original files are intended to 
 
 The first four GitHub submissions contain all **825/825 tracked source files**, verified on 2026-12-08 against the pinned source commits in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). All 11 previously archived student files were already byte-identical; 814 missing files were added. Existing ARCHIVE_PROVENANCE.md files are unchanged. Additional student projects may be added. Verification establishes archive integrity, not hardware functionality. See [IMPORT_VERIFICATION.md](IMPORT_VERIFICATION.md) for permissions, sensitive-file findings, and size checks.
 
-Papp Adam's ZIP submission adds **15/15 original files**, verified against the supplied archive on 2026-12-08. The collection now contains **840 original student-submission files across five projects**, excluding archive metadata. See its [manifest](Papp_Adam_HW06_Sobel/ARCHIVE_MANIFEST.json) and [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md).
+Papp Adam's ZIP submission adds **15/15 original files**, verified against the supplied archive on 2026-12-08. The collection now contains **871 original student-submission files across six projects**, excluding archive metadata. See its [manifest](Papp_Adam_HW06_Sobel/ARCHIVE_MANIFEST.json) and [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md).
+
+Fintor Gellert's 7z submission adds **31/31 original files**, verified on 2026-12-08. Its outer archive folder was replaced by the student project directory; all internal paths and original bytes are preserved. See [provenance](Fintor_Gellert_HW09_Sensor_Preprocessing/ARCHIVE_PROVENANCE.md) and [manifest](Fintor_Gellert_HW09_Sensor_Preprocessing/ARCHIVE_MANIFEST.json).

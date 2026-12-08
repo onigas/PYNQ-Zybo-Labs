@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{textcomp}
+\renewcommand{\figurename}{Ábra}
+\renewcommand{\tablename}{Táblázat}
+\definecolor{pynqNavy}{RGB}{20,45,85}
+\definecolor{pynqBlue}{RGB}{37,99,235}
+\definecolor{pynqBg}{RGB}{239,246,255}
+\hypersetup{colorlinks=true, linkcolor=pynqNavy, urlcolor=pynqBlue}
+\graphicspath{{../presentation/figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\sloppy
+\begin{document}
+{\Huge\bfseries\color{pynqNavy} HW-09: FPGA-alapú szenzoradat-előfeldolgozás és heterogén teljesítménymérés}\\[4pt]
+{\large\itshape\color{gray} Teljes projekt-dokumentáció, 10 perces előadási szövegkönyv és védési kérdés-válasz gyűjtemény (PYNQ-Z2 / Zynq-7020)}\par\vspace{6pt}\hrule\vspace{10pt}
+\begin{tcolorbox}[colback=pynqBg, colframe=pynqBlue, title=\textbf{Miről szól ez a dokumentum?}]
+Ez az összefoglaló három részből áll: (1) a teljes projekt részletes műszaki magyarázata az RTL hardvertől a Python driverig és a grafikonokig; (2) a 9 diás bemutatóhoz (HW09\_eloadas.pdf) illeszkedő, szó szerint elmondható 8–9 perces előadási szövegkönyv; (3) várható védési kérdések és azonnali, szakszerű válaszok arra az esetre, ha az előadás közben vagy után belekérdeznek.
+\end{tcolorbox}
+\section*{\color{pynqNavy} I. Rész – A teljes projekt részletes műszaki magyarázata}
+\subsection*{\color{pynqBlue} 1. Projekt célja és a Zynq-7020 heterogén architektúra}
+A \textbf{HW-09 FPGA Sensor Data Preprocessing} projekt a \textbf{TUL PYNQ-Z2} kártyán fut (\textbf{AMD/Xilinx Zynq-7020 SoC}, \texttt{xc7z020clg400-1}). A Zynq különlegessége, hogy egyetlen szilíciumtokon belül két alapvetően eltérő számítási egységet egyesít:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{PS (Processing System):} Kétmagos \textbf{ARM Cortex-A9} processzor (650 MHz), 512 MB DDR3 RAM (512 KB közös L2 cache-sel) és az Ubuntu-alapú PYNQ Linux. Ez futtatja a Jupyter Notebookot, a Python kódot, a szoftveres OpenCV/NumPy képfeldolgozást, a DMA vezérlését és a Linux IIO szenzorolvasást.
+  \item \textbf{PL (Programmable Logic):} \textbf{Artix-7} típusú programozható FPGA szövet (\texttt{100.0 MHz}-es \texttt{FCLK\_\allowbreak CLK0} órajellel). Ebben fut a saját Verilog küszöböző IP magunk (\texttt{threshold\_\allowbreak axis\_\allowbreak 0}), a nagy sebességű adatmozgató \texttt{axi\_\allowbreak dma\_\allowbreak 0}, valamint a küszöbértéket fogadó \texttt{threshold\_\allowbreak gpio}.
+\end{itemize}
+A PS és a PL között szándékosan \textbf{két külön AXI busz} dolgozik, mivel más jellegű a vezérlő és a tömeges pixel-forgalom:
+
+\begin{center}\footnotesize\begin{tabularx}{\textwidth}{p{0.21\textwidth} p{0.22\textwidth} p{0.21\textwidth} X}\toprule
+\textbf{AXI interfész} & \textbf{Típus} & \textbf{Irány} & \textbf{Feladata a HW-09 projektben} \\ \midrule
+\texttt{M\_\allowbreak AXI\_\allowbreak GP0} & AXI4-Lite (32 bit) & PS -> PL & Alacsony sávszélességű regiszterírás/olvasás: \texttt{axi\_\allowbreak dma\_\allowbreak 0} indítása/állapota és a \texttt{threshold\_\allowbreak gpio} 8-bites küszöbértékének beállítása. \\
+\texttt{S\_\allowbreak AXI\_\allowbreak HP0} & AXI4 High-Performance & PL <-> DDR3 & Nagy sebességű közvetlen DDR3 memória-hozzáférés: a DMA az ARM CPU bevonása nélkül olvassa (\texttt{MM2S}) és írja vissza (\texttt{S2MM}) a képkockákat. \\
+\bottomrule\end{tabularx}\end{center}
+\subsection*{\color{pynqBlue} 2. A projekt fájlszerkezete és komponensei}
+\begin{center}\footnotesize\begin{tabularx}{\textwidth}{p{0.34\textwidth} X}\toprule
+\textbf{Fájl / Mappa} & \textbf{Szerepe a projektben} \\ \midrule
+\texttt{hardware/\allowbreak rtl/\allowbreak threshold\_\allowbreak axis.v} & Szintetizálható Verilog RTL modul: 32 bites AXI4-Stream küszöböző, órajelenként 4 db 8-bites pixelt dolgoz fel párhuzamosan. \\
+\texttt{hardware/\allowbreak rtl/\allowbreak tb\_\allowbreak threshold\_\allowbreak axis.v} & Önellenőrző Verilog tesztpad: \texttt{100 MHz}-es órajellel, periodikus \texttt{m\_\allowbreak axis\_\allowbreak tready = 0} torlódással teszteli a \texttt{TLAST}, \texttt{TKEEP} és pixelértékek helyességét. \\
+\texttt{hardware/\allowbreak build\_\allowbreak hw09.tcl} & Vivado 2022.2 Tcl szkript: felépíti a \texttt{design\_\allowbreak 1} blokktervet (\texttt{ps7\_\allowbreak 0}, \texttt{axi\_\allowbreak dma\_\allowbreak 0}, \texttt{threshold\_\allowbreak gpio}, \texttt{threshold\_\allowbreak axis\_\allowbreak 0}, interconnectek, reset) és legenerálja a bitstreamet. \\
+\texttt{overlays/\allowbreak hw09\_\allowbreak accelerator.bit} / \texttt{.hwh} & A lefordított FPGA bitstream és a hardver-leíró (Hardware Handoff) fájl, amelyből a PYNQ kiolvassa a fizikai címeket. \\
+\texttt{tools/\allowbreak dma\_\allowbreak threshold.py} & Python meghajtó (\texttt{ThresholdDMA}): kezeli az overlay betöltését, a DMA átvitelt, valamint méri a Zero-Copy DMA, az End-to-End DMA és a Tiszta FPGA időt. \\
+\texttt{images/\allowbreak scene\_\allowbreak 256.png} & Alapértelmezett 256$\times$256-os szürkeárnyalatos tesztkép (a skálázási tesztben 1920$\times$1080-ig átméretezve). \\
+\texttt{notebooks/\allowbreak HW09\_\allowbreak ...ipynb} és \texttt{\_\allowbreak HU.ipynb} & Szinkronizált angol és magyar interaktív Jupyter dashboardok élő XADC grafikonnal, SW vs. HW méréssel, skálázási teszttel és riport-exporttal. \\
+\texttt{presentation/\allowbreak HW09\_\allowbreak eloadas.pdf} / \texttt{\_\allowbreak EN.pdf} & 9 diás magyar és angol Beamer előadás TikZ ábrákkal és a PYNQ-Z2 kártyán mért valós diagramokkal. \\
+\bottomrule\end{tabularx}\end{center}
+\subsection*{\color{pynqBlue} 3. Az FPGA gyorsító (threshold\_axis.v és axi\_dma\_0) működése}
+A képfeldolgozási művelet egy egyszerű, de nagy adatátvitelt igénylő küszöbözés (thresholding): minden 8-bites szürkeárnyalatos pixelre (\texttt{0..255}) igaz, hogy ha \texttt{pixel >= threshold}, akkor a kimenet \texttt{255} (\texttt{0xFF}), különben \texttt{0} (\texttt{0x00}).
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{4 pixeles SIMD csomagolás (32 bit/órajel):} Mivel az AXI4-Stream adatbusz 32 bites, minden órajelben \textbf{4 darab 8-bites pixel} érkezik egyszerre (\texttt{[7:0]}, \texttt{[15:8]}, \texttt{[23:16]}, \texttt{[31:24]}). A Verilog \texttt{generate} ciklus 4 párhuzamos komparátort hoz létre, így \texttt{100 MHz}-es órajelen a mag elméleti csúcssebessége \textbf{400 MPixel/mp (400 MB/mp)}.
+  \item \textbf{1 mélységű elasztikus kimeneti regiszter:} A kimenet (\texttt{output\_\allowbreak data}, \texttt{output\_\allowbreak keep}, \texttt{output\_\allowbreak last}, \texttt{output\_\allowbreak valid}) regiszterelt. A visszacsatoló kézfogás képlete \texttt{s\_\allowbreak axis\_\allowbreak tready = !output\_\allowbreak valid || m\_\allowbreak axis\_\allowbreak tready}. Ez azt jelenti, hogy amíg a kimeneti regiszter üres, vagy a fogadó fél (\texttt{S2MM}) kész az adat átvételére, addig a modul minden órajelben képes új adatot fogadni. Ha a busz megtorpan (\texttt{m\_\allowbreak axis\_\allowbreak tready == 0}), a meglévő adat biztonságosan megmarad a regiszterben, és a \texttt{s\_\allowbreak axis\_\allowbreak tready} azonnal 0-ra vált, így egyetlen pixel sem veszik el.
+  \item \textbf{Miért kötelező előbb az S2MM-et indítani?} A \texttt{dma\_\allowbreak threshold.py} előbb hívja meg a \texttt{recvchannel.transfer(output\_\allowbreak buffer)} parancsot (S2MM), és csak utána a \texttt{sendchannel.transfer(input\_\allowbreak buffer)}-t (MM2S). Az AXI DMA fogadó oldala nem tudja előre a csomag végét; a \texttt{TLAST = 1} jelzésre vár az utolsó pixel-négyesnél. Ha az \texttt{MM2S} indulna előbb, a \texttt{TLAST} elveszhetne, és a \texttt{recvchannel.wait()} örökre befagyna (ezért van benne az 5 másodperces timeout védelem is).
+  \item \textbf{Miért kell a képszélességnek 4-gyel oszthatónak lennie (width \% 4 == 0)?} A Vivado blokktervben (\texttt{build\_\allowbreak hw09.tcl}) a DRE (\textit{Data Realignment Engine}) ki van kapcsolva (\texttt{c\_\allowbreak include\_\allowbreak mm2s\_\allowbreak dre = 0}), hogy FPGA erőforrást takarítsunk meg. Emiatt a memória-átvitelnek 32-bites szóhatárra igazítottnak kell lennie, amit a \texttt{pynq.allocate} biztosít.
+  \item \textbf{Maximális DMA tranzakcióméret:} A DMA \texttt{c\_\allowbreak sg\_\allowbreak length\_\allowbreak width = 23} beállítással készült (Scatter-Gather nélkül, Simple módban), így egy tranzakcióban legfeljebb \texttt{2\textasciicircum{}23 - 1 = 8,388,607} bájt (kb. 8 MB) vihető át. A legnagyobb tesztképünk (\texttt{1920$\times$1080 = 2,073,600} bájt) bőven belefér ebbe a korlátba.
+\end{itemize}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth, height=0.36\textheight, keepaspectratio]{pixel_preview.png}
+\par\vspace{4pt}{\small\itshape\color{gray} 1. ábra: Az eredeti bemenet (scene\_256.png), a CPU (OpenCV/NumPy) és az FPGA (AXI4-Stream) kimenete – 0 eltérő pixel a 65 536-ból.}
+\end{figure}
+\subsection*{\color{pynqBlue} 4. Miért tűnt lassúnak a hardver a buszon? – A 3 időréteg}
+A projekt egyik legfontosabb mérnöki felismerése az volt, hogy a korábbi naiv mérésben az FPGA lassabbnak látszott, mint a CPU. Ennek oka, hogy a \texttt{ThresholdDMA.process()} metódus \textbf{minden egyes képkockánál} újrafoglalta és felszabadította a Linux CMA DMA memóriapuffereket (\texttt{pynq.allocate()} + \texttt{.close()}), és Pythonból oda-vissza másolta a képet.
+
+A kibővített \texttt{tools/\allowbreak dma\_\allowbreak threshold.py} ezért \textbf{három külön rétegre} bontja a hardveres mérést:
+
+\begin{center}\footnotesize\begin{tabularx}{\textwidth}{p{0.21\textwidth} p{0.22\textwidth} p{0.21\textwidth} X}\toprule
+\textbf{Réteg} & \textbf{Hogyan mérjük / számoljuk?} & \textbf{Valós eredmény @ 1920$\times$1080} & \textbf{Mit mutat meg?} \\ \midrule
+\textbf{1. Tiszta FPGA mag} (\texttt{pure\_\allowbreak fpga\_\allowbreak us}) & \texttt{((N\_\allowbreak pixel /\allowbreak  4) + 1) /\allowbreak  f\_\allowbreak PL} (\texttt{100 MHz}) & \textbf{5.184 ms} (0.4\%) — \textbf{193 FPS} & Magának az RTL áramkörnek a tiszta feldolgozási ideje busz- és OS-overhead nélkül (\texttt{256$\times$256}-nál \texttt{163.85 \textmu s} $\approx$ \texttt{6103 FPS}). \\
+\textbf{2. Zero-Copy AXI DMA} (\texttt{benchmark\_\allowbreak zero\_\allowbreak copy}) & Előre allokált CMA pufferek, csak \texttt{transfer} + várakozás & \textbf{29.708 ms} (\texttt{+24.524 ms} busz/driver = 1.8\%) — \textbf{34 FPS} & A valós AXI DMA + Linux/PYNQ driver költsége felesleges memória-allokáció nélkül. \\
+\textbf{3. Teljes End-to-End} (\texttt{benchmark\_\allowbreak end\_\allowbreak to\_\allowbreak end}) & \texttt{allocate} + \texttt{memcpy} be + DMA + \texttt{memcpy} ki + \texttt{close} & \textbf{1378.973 ms} (\texttt{+1349.264 ms} alloc/copy = \textbf{97.8\%}) — \textbf{1 FPS} & Miért lassú a naiv Python hívás: az idő \textbf{97.8\%-a} nem az FPGA-n, hanem a Linux CMA allokáción és CPU másoláson megy el! \\
+\bottomrule\end{tabularx}\end{center}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth, height=0.36\textheight, keepaspectratio]{panel_breakdown.png}
+\par\vspace{4pt}{\small\itshape\color{gray} 2. ábra: A PYNQ-Z2 kártyán mért 1920$\times$1080-as késleltetés felbontása – a tiszta FPGA csak 0.4\%, a CMA allokáció + másolás 97.8\%.}
+\end{figure}
+\subsection*{\color{pynqBlue} 5. SW CPU vs. HW FPGA és a Cache-hatás (256$\times$256 -> 1920$\times$1080)}
+A szoftveres oldalon két CPU-referenciát mérünk: a \textbf{NumPy} (\texttt{np.where}) megoldást, amely Python hívásokat és ideiglenes logikai/\texttt{int64} tömböket foglal, valamint a gépi kódú C++ \textbf{OpenCV} (\texttt{cv2.threshold}) függvényt, amely az ARM Cortex-A9 \textbf{NEON SIMD} vektoros utasításait használja.
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Full HD (1920$\times$1080) mért eredmények:} SW NumPy: \textbf{4 FPS} | SW OpenCV: \textbf{19 FPS} | HW Zero-Copy DMA: \textbf{34 FPS} (1.8$\times$ gyorsabb az OpenCV-nél) | \textbf{HW Tiszta FPGA mag: 193 FPS} (\textbf{10.2$\times$ gyorsabb} az OpenCV-nél és \textbf{48.3$\times$} a NumPy-nál!).
+  \item \textbf{Miért változik az előny a képmérettel (Cache-hatás)?} A \texttt{256$\times$256}-os kép mindössze \textbf{64 KB}, így teljes egészében elfér az ARM processzor \textbf{512 KB-os L2 gyorsítótárában (cache)}. Ekkor a CPU nagyon hatékony, miközben a Zero-Copy DMA-nál érződik a fix \textasciitilde{}150–400 \textmu s-os driver indulási költség. Amint azonban a kép kinövi az L2 cache-t (\texttt{1024$\times$1024} = 1 MB, \texttt{1920$\times$1080} = 2 MB), a CPU-t visszafogja a lassabb DDR3 elérés, az FPGA viszont tartja a folyamatos \textbf{400 MB/mp}-es adatfolyamot.
+\end{itemize}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth, height=0.36\textheight, keepaspectratio]{panel_sw_vs_hw.png}
+\par\vspace{4pt}{\small\itshape\color{gray} 3. ábra: Valós PYNQ-Z2 teljesítmény-összehasonlítás 1920$\times$1080 felbontáson (logaritmikus skálán).}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth, height=0.36\textheight, keepaspectratio]{panel_scaling.png}
+\par\vspace{4pt}{\small\itshape\color{gray} 4. ábra: Felbontás-skálázás 256$\times$256-tól 1920$\times$1080-ig.}
+\end{figure}
+\subsection*{\color{pynqBlue} 6. XADC telemetria, IIO matek és a Python GIL megkerülése}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Linux IIO alrendszer:} A Zynq beépített 12-bites XADC átalakítóját a kernel a \texttt{/\allowbreak sys/\allowbreak bus/\allowbreak iio/\allowbreak devices/\allowbreak iio:device*} virtuális fájlokon át teszi elérhetővé. A kód név alapján (\texttt{name == 'xadc'}) keresi meg az eszközt, így nem függ az eszközsorszámtól.
+  \item \textbf{Fizikai átváltás:} A nyers 12-bites (\texttt{0..4095}) ADC értékből a \texttt{Fizikai\_\allowbreak Érték = (Raw + Offset) * Scale /\allowbreak  1000.0} képlet adja meg a hőmérsékletet (\texttt{°C}) és a belső magfeszültséget (\texttt{VCCINT}, V), mivel az IIO milli-egységekben adja a skálát.
+  \item \textbf{Arányos (P) ventilátor és derivált:} \texttt{40 °C}-tól \texttt{55 °C}-ig lineárisan \texttt{0\%}-ról \texttt{100\%}-ra skálázott virtuális hűtés, valamint az utolsó 4 minta (\texttt{4 $\times$ 0.5 s = 2 s}) különbségéből számított melegedési meredekség.
+  \item \textbf{Miért `multiprocessing` a CPU terheléshez?} A \textbf{Python GIL} (\textit{Global Interpreter Lock}) miatt egy folyamaton belül több \texttt{threading.Thread} egyszerre csak 1 Python bájtkódot futtató szálat enged, így csak 1 ARM magot terhelne le (\texttt{50\%}). Két önálló \texttt{mp.Process} (\texttt{500$\times$500}-as \texttt{float32} mátrixszorzás) mindkét ARM Cortex-A9 magot és az FPU-t 100\%-ra hajtja.
+  \item \textbf{Valós mért hőgörbe (`hw09\_benchmark\_log.csv`, 86 minta, 953.4 s):} A normál és FPGA tesztek alatt a hőmérséklet \textasciitilde{}\texttt{46.4–47.5 °C} között maradt; a \texttt{Stress ON} aktiválásakor felugrott \textbf{48.60 °C}-ra (átlépve a \texttt{48 °C}-os figyelmeztető határt, 6 figyelmeztető minta), majd a \texttt{Stress OFF} után gyorsan visszahűlt (\texttt{VCCINT} végig \texttt{1.0254–1.0276 V} között maradt).
+\end{itemize}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth, height=0.36\textheight, keepaspectratio]{hw09_sw_vs_hw_report.png}
+\par\vspace{4pt}{\small\itshape\color{gray} 5. ábra: A szinkronizált Dashboard teljes 4-paneles élő riportja.}
+\end{figure}
+\subsection*{\color{pynqBlue} 7. Szoftverstabilitás: A matplotlib 3.1.2 többszálúsági hiba megoldása}
+A PYNQ 3.0.1 rendszerben található \texttt{matplotlib 3.1.2} C++ FreeType (\texttt{FT2Font}) és \texttt{mathtext} gyorsítótára \textbf{nem szálbiztos}: amikor a háttérszálon futó \texttt{monitor\_\allowbreak loop} és a Jupyter főszála egyidejűleg rajzolt \texttt{plt.show()}-val, \texttt{RuntimeError: In draw\_\allowbreak glyph\_\allowbreak to\_\allowbreak bitmap: glyph num is out of range} hiba lépett fel.
+
+A megoldás háromlépcsős: (1) globális \texttt{\_\allowbreak GLOBAL\_\allowbreak MPL\_\allowbreak LOCK} alatti, objektumorientált \texttt{Figure} + \texttt{FigureCanvasAgg} PNG-renderelés \texttt{io.BytesIO} pufferbe és megjelenítés \texttt{IPython.display.Image}-ként; (2) logaritmikus tengelyen egyszerű számformázó (\texttt{FuncFormatter}) a \texttt{mathtext} elkerülésére; (3) az előző dashboard példány automatikus leállítása (\texttt{shutdown()}) a cella újrafuttatásakor.
+
+\section*{\color{pynqNavy} II. Rész – Előadási szövegkönyv (kb. 8–9 perc, max. 10 perc)}
+\begin{tcolorbox}[colback=pynqBg, colframe=pynqBlue, title=\textbf{Használati útmutató az előadáshoz}]
+A szövegkönyv pontosan a 9 diás \texttt{HW09\_\allowbreak eloadas.pdf} (illetve \texttt{HW09\_\allowbreak presentation\_\allowbreak EN.pdf}) felépítését követi. A dőlt betűs részek azt jelzik, mire mutass rá az adott dián. Normál tempóban elmondva \textasciitilde{}8.5 perc, így marad bőven idő a végén kérdésekre is.
+\end{tcolorbox}
+\subsection*{\color{pynqBlue} 1. dia – Címdia [0:00 – 0:35]}
+„Üdvözlök mindenkit! A bemutatóm témája a HW-09-es FPGA-alapú szenzoradat-előfeldolgozás és heterogén teljesítménymérés, amelyet a PYNQ-Z2 fejlesztőkártyán valósítottam meg. A projekt célja két világ összekapcsolása egyetlen Zynq-7020-as chipen belül: egyrészt a chip fizikai hőmérsékletének és magfeszültségének valós idejű monitorozása, másrészt egy saját tervezésű FPGA képfeldolgozó gyorsító és az ARM processzor teljesítményének összehasonlítása.”
+
+\subsection*{\color{pynqBlue} 2. dia – Célkitűzés és a Zynq-7020 architektúra [0:35 – 1:40]}
+\textit{[Mutass rá a jobb oldali ábrán a PS és a PL közötti két nyílra.]} „A Zynq-7020 két fő részből áll: felül látható a Processing System, vagyis a kétmagos ARM Cortex-A9 processzor és a DDR3 memória, amelyen a Linux és a Python fut. Alul pedig a Programmable Logic, vagyis a 100 MHz-en járó FPGA szövet.”
+
+„Fontos architekturális döntés, hogy két külön AXI buszt használunk. A narancssárga M\_AXI\_GP0 buszon csak vezérlő parancsok mennek: innen állítjuk be egy AXI GPIO-n keresztül a 8-bites küszöbértéket, és innen indítjuk az AXI DMA-t. Maguk a pixelek azonban nem a processzoron keresztül utaznak, hanem a kék S\_AXI\_HP0 nagy sebességű buszon közvetlenül a DDR3 RAM és az FPGA között áramlanak. Így a CPU felszabadul a pixel-szintű másolás alól.”
+
+\subsection*{\color{pynqBlue} 3. dia – Az FPGA mag működése és pixelpontos ellenőrzés [1:40 – 2:45]}
+\textit{[Mutass rá a 4 párhuzamos komparátorra és az alatta lévő képekre.]} „Nézzük meg, mi történik belül a saját Verilog modulomban, a \texttt{threshold\_\allowbreak axis.v}-ben! A DMA-tól 32-bites AXI4-Stream csatornán érkezik az adat, ami órajelenként négy darab 8-bites szürkeárnyalatos pixelt jelent. A négy komparátor teljesen párhuzamosan, egyetlen órajel alatt eldönti mind a négy pixelről, hogy eléri-e a küszöböt.”
+
+„A kimeneten egy úgynevezett egy mélységű elasztikus regiszter található. Ha a fogadó DMA átmenetileg nem tud adatot fogadni, a \texttt{s\_\allowbreak axis\_\allowbreak tready} jel azonnal megállítja a bemenetet adatvesztés nélkül. Szintén kritikus szabály, hogy Pythonból mindig előbb a fogadó \texttt{S2MM} csatornát kell elindítani, és csak utána az adó \texttt{MM2S}-t, különben elveszhet a képkocka végét jelző \texttt{TLAST} jel, és a DMA befagyna. Alul látható az ellenőrzés eredménye: a 256$\times$256-os tesztképen a CPU és az FPGA kimenete között pontosan nulla eltérő pixel van – tehát az eredmény 100\%-osan bitpontos.”
+
+\subsection*{\color{pynqBlue} 4. dia – XADC telemetria és a Python GIL megkerülése [2:45 – 3:55]}
+\textit{[Mutass a bal felső hőmérsékleti görbére és a piros `Stress ON` vonalra.]} „A rendszer másik pillére a Zynq beépített XADC szenzorának olvasása a Linux IIO alrendszeren keresztül. A nyers 12-bites ADC értékből az offset és scale paraméterekkel számoljuk ki a valós hőmérsékletet Celsiusban és a magfeszültséget Voltban. A görbén jól látszik a teljes közel 16 perces mérés: miközben az FPGA tesztek futottak, a chip hőmérséklete stabilan 46–47 fok körül maradt.”
+
+„Amikor viszont elindítottam a CPU terheléstesztet, a hőmérséklet azonnal felugrott 48.6 fokra, átlépve a 48 fokos figyelmeztető határt. Itt egy érdekes Pythonos sajátosságra is figyelnünk kellett: a Python GIL miatt a hagyományos többszálúság egyszerre csak egyetlen ARM magot tudna leterhelni. Ezért \texttt{multiprocessing}-et használtam, így két külön operációs rendszeri folyamat mindkét ARM Cortex-A9 magot 100\%-ra hajtotta mátrixszorzással, ami azonnal látszott a hőgörbén.”
+
+\subsection*{\color{pynqBlue} 5. dia – Miért tűnt lassúnak a hardver a buszon? [3:55 – 5:10]}
+\textit{[Mutass a jobb oldali piros-narancs-zöld sávdiagramra.]} „Most térjünk rá a projekt legfontosabb mérnöki tanulságára! Amikor először futtattam le a hardveres tesztet a hagyományos \texttt{process()} függvénnyel, meglepő módon nagyon lassúnak tűnt. Ezért szétbontottam a teljes futási időt három jól elkülönülő rétegre, és a jobb oldali ábra döbbenetes arányt mutat Full HD képen:”
+
+„A teljes 1379 milliszekundumból maga az FPGA számítási ideje mindössze 5.184 milliszekundum – ez az egész időnek \textbf{0.4 százaléka}! Az AXI DMA és a Linux driver várakozása további 24.5 milliszekundum, vagyis 1.8 százalék. És mi viszi el a maradék \textbf{97.8 százalékot}, azaz majdnem 1.35 másodpercet? A képkockánkénti Linux CMA memória-allokáció és CPU-oldali memóriamásolás! Tehát nem az FPGA és nem is maga a számítás lassú, hanem az, ha Pythonból minden képkockánál újra foglaljuk a memóriát és visszahúzzuk az adatot.”
+
+\subsection*{\color{pynqBlue} 6. dia – SW CPU vs. HW FPGA teljesítmény (1920$\times$1080) [5:10 – 6:10]}
+\textit{[Mutass a zöld és narancssárga oszlopra a diagramon.]} „Ha igazságosan mérjük össze a feldolgozási teljesítményt Full HD felbontáson – tehát úgy, hogy a tiszta FPGA feldolgozást nézzük a buszos visszamásolás nélkül –, az eredmény magáért beszél. A Python NumPy 4 FPS-t tud, az ARM NEON utasításokkal optimalizált C++ OpenCV 19 FPS-t. Ezzel szemben a tiszta FPGA mag \textbf{193 FPS}-re képes, ami több mint \textbf{10-szeres gyorsulás} az OpenCV-hez és \textbf{48-szoros gyorsulás} a NumPy-hoz képest. És még a Zero-Copy DMA megoldás is – ahol már előre lefoglalt pufferekben, de ténylegesen átmegy az adat a buszon – \textbf{34 FPS}-sel majdnem kétszer gyorsabb az OpenCV-nél, miközben a CPU szinte teljesen pihen.”
+
+\subsection*{\color{pynqBlue} 7. dia – Felbontás-skálázás és a CPU Cache-hatás [6:10 – 7:05]}
+\textit{[Mutass a zöld és kék görbe közötti ollóra balról jobbra haladva.]} „Készítettem egy skálázási tesztet is 256$\times$256-tól egészen 1920$\times$1080-ig. Kis, 256$\times$256-os képen a kép mindössze 64 kilobájt, tehát kényelmesen befér az ARM processzor 512 kilobájtos L2 cache-ébe. Itt a Zero-Copy DMA-nál még érződik a driver fix indulási késleltetése, miközben a tiszta FPGA ideje 164 mikroszekundum, vagyis több mint 6100 FPS. Ahogy növeljük a felbontást 1–2 megabájtra, a kép kinövi a CPU cache-t, a memória-sávszélesség visszafogja a processzort, a fix driver-költség viszont eloszlik a nagyobb adatmennyiségen, így az FPGA tartja a stabil 400 MB/mp-es tempót.”
+
+\subsection*{\color{pynqBlue} 8. dia – Az interaktív Dashboard és szoftverarchitektúra [7:05 – 7:50]}
+„Mindehhez egy szinkronizált magyar és angol nyelvű interaktív Jupyter Dashboardot készítettem. A felületen újrafuttatás nélkül ki-be kapcsolható a buszrendszeri overhead, váltható az FPS és a milliszekundum nézet, valamint a lineáris és logaritmikus skála. A fejlesztés során megoldottam a PYNQ-n futó \texttt{matplotlib 3.1.2} többszálúsági hibáját is egy globális zárral védett, objektumorientált PNG renderelővel, így az élő hőmérséklet-rajzolás és a benchmarkok ütközésmentesen futnak együtt.”
+
+\subsection*{\color{pynqBlue} 9. dia – Összegzés és továbbfejlesztési irányok [7:50 – 8:30]}
+„Összegezve: igazoltuk a bitpontos hardveres működést, kimutattuk a 10-szeres–48-szoros gyorsulást Full HD képen, számszerűsítettük a 97.8\%-os allokációs szűk keresztmetszetet, és XADC-vel mértük a CPU-terhelés hőhatását. Továbbfejlesztésként egy AXI VDMA gyűrűpufferrel vagy közvetlen kamera–FPGA–HDMI adatúttal a buszos visszatöltés teljesen kiiktatható, és az AXI4-Stream láncba további szűrők – például Sobel élkeresés vagy Gauss-szűrés – is befűzhetők változatlan FPS mellett. Köszönöm a figyelmet, szívesen válaszolok a kérdésekre!”
+
+\section*{\color{pynqNavy} III. Rész – Várható kérdések és válaszok („ha belekérdeznek”)}
+\subsection*{\color{pynqBlue} A) Hardver, Verilog RTL és AXI DMA kérdések}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{1. Miért 4 pixelt dolgoz fel egyszerre az FPGA, miért nem 1-et vagy 8-at?}\\
+\textit{Rövid válasz:} Mert a Zynq \texttt{axi\_\allowbreak dma\_\allowbreak 0} stream csatornája 32-bites (\texttt{4 $\times$ 8 bit = 32 bit}), így órajelenként pontosan 4 pixelt kapunk egyszerre.\\
+\textit{Háttér:} Ha csak 1 pixelt dolgoznánk fel órajelenként, a busz 75\%-át elveszítenénk, vagy bonyolultabb szélesség-konverter kellene. 8 pixelhez 64-bites DMA és szélesebb \texttt{HP0} adatút kellene – ez könnyű bővítési irány lenne \texttt{800 MPixel/\allowbreak mp}-re.
+  \item \textbf{2. Mire való az „1 mélységű elasztikus regiszter”, és miért nem csak `assign m\_axis\_tdata = thresholded` van a kódban?}\\
+\textit{Rövid válasz:} Az AXI4-Stream szabvány tiltja a kombinációs hurkot \texttt{TVALID} és \texttt{TREADY} között, és megköveteli az adat megőrzését torlódás (\texttt{m\_\allowbreak axis\_\allowbreak tready = 0}) esetén.\\
+\textit{Háttér:} Az \texttt{s\_\allowbreak axis\_\allowbreak tready = !output\_\allowbreak valid || m\_\allowbreak axis\_\allowbreak tready} képlet megszakítja a kombinációs utat az \texttt{aclk} flip-flopokkal, biztosítja a tiszta időzítést (\texttt{WNS >= 0}), és mégis 100\%-os (1 szó/órajel) áteresztést ad.
+  \item \textbf{3. Mi történik, ha olyan képet adunk be, aminek a szélessége nem osztható 4-gyel (pl. 100$\times$101)?}\\
+\textit{Rövid válasz:} A driver (\texttt{\_\allowbreak validate\_\allowbreak inputs}) szándékosan \texttt{ValueError}-ral leállítja, mert a Vivado tervben a DRE ki van kapcsolva.\\
+\textit{Háttér:} A \texttt{build\_\allowbreak hw09.tcl}-ben \texttt{c\_\allowbreak include\_\allowbreak mm2s\_\allowbreak dre = 0} van megadva az FPGA logika spórolása miatt. Ha tetszőleges szélesség kellene, bekapcsolható a DRE, vagy \texttt{TKEEP} bájtmaszkolással kezelhető az utolsó szó.
+  \item \textbf{4. Honnan tudja az AXI DMA, hogy mikor ért véget a képkocka?}\\
+\textit{Rövid válasz:} A Verilog mag továbbítja a \texttt{s\_\allowbreak axis\_\allowbreak tlast} jelet a \texttt{m\_\allowbreak axis\_\allowbreak tlast}-ra, az utolsó pixel-négyesnél \texttt{TLAST = 1}.\\
+\textit{Háttér:} A DMA \texttt{MM2S} csatornája állítja elő a \texttt{TLAST}-ot a beállított bájthossz végén, a \texttt{threshold\_\allowbreak axis} átengedi, és az \texttt{S2MM} ez alapján zárja le az átvitelt. Ezért kell az \texttt{S2MM}-et előbb elindítani (\texttt{recvchannel.transfer}), különben elvész a \texttt{TLAST}.
+  \item \textbf{5. Mekkora képet tud kezelni maximum a jelenlegi hardver?}\\
+\textit{Rövid válasz:} Legfeljebb \texttt{8,388,607} bájtot (\textasciitilde{}8 MB), vagyis például egy \texttt{2048$\times$2048}-as (4 MB) vagy \texttt{1920$\times$1080}-as (2.07 MB) képet.\\
+\textit{Háttér:} A Vivado \texttt{axi\_\allowbreak dma\_\allowbreak 0} \texttt{c\_\allowbreak sg\_\allowbreak length\_\allowbreak width = 23} paramétere miatt a DMA hosszregisztere 23 bites (\texttt{2\textasciicircum{}23 - 1} bájt). Nagyobb képeknél vagy Scatter-Gather módot kell bekapcsolni, vagy sávokra (tile-okra) kell bontani a képet.
+  \item \textbf{6. Hogyan tudja a Python futás közben megváltoztatni a küszöbértéket (0–255), újra kell hozzá fordítani a bitstreamet?}\\
+\textit{Rövid válasz:} Nem kell újrafordítani! Egy memóriába leképezett \texttt{AXI GPIO} (\texttt{threshold\_\allowbreak gpio}) 8-bites kimenete köti össze a Pythont az RTL \texttt{threshold} bemenetével.\\
+\textit{Háttér:} A \texttt{self.\_\allowbreak gpio.write(0x00, th)} parancs az \texttt{M\_\allowbreak AXI\_\allowbreak GP0} buszon át egyetlen regiszterírással frissíti a küszöbértéket két képkocka között.
+\end{itemize}
+\subsection*{\color{pynqBlue} B) Teljesítménymérés, Tiszta FPGA vs. Busz/DMA kérdések}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{7. A „Tiszta FPGA mag” ideje (5.184 ms / 193 FPS) mért érték vagy számolt elméleti érték?}\\
+\textit{Rövid válasz:} Ez egy \textbf{hardveresen determinisztikus} számítás (\texttt{pure\_\allowbreak fpga\_\allowbreak compute\_\allowbreak us}) az RTL áramkör pontos órajelciklusaiból és a kiolvasott \texttt{FCLK0} órajelből (\texttt{100 MHz}), míg a \textbf{Zero-Copy DMA} (\texttt{34 FPS}) és az \textbf{End-to-End} (\texttt{1 FPS}) közvetlenül órával (\texttt{perf\_\allowbreak counter\_\allowbreak ns}) mért érték.\\
+\textit{Háttér:} Mivel a \texttt{threshold\_\allowbreak axis.v} nem használ külső memóriát vagy elágazást, minden 4 pixel pontosan 1 órajel (+1 regiszter ciklus a végén). Azért választottuk szét a \texttt{benchmark\_\allowbreak zero\_\allowbreak copy}-t és a \texttt{pure\_\allowbreak fpga\_\allowbreak compute\_\allowbreak us}-t, mert a jelenlegi bitstreamben nincs külön PL ciklusszámláló IP (pl. AXI Timer).
+  \item \textbf{8. Miért vesz el 1349 ms-ot (97.8\%-ot) a memória-allokáció 1920$\times$1080-nál?}\\
+\textit{Rövid válasz:} Mert a \texttt{pynq.allocate()} minden egyes hívásnál új, fizikailag folytonos (CMA) memóriaterületet kér a Linux kerneltől, nullázza a puffert, leképezi (\texttt{mmap}), majd a végén a \texttt{.close()} felszabadítja.\\
+\textit{Háttér:} Egy 2 MB-os puffer kétszeri lefoglalása és a NumPy tömbök ide-oda másolása ARM processzoron nagyságrendekkel lassabb, mint maga az FPGA DMA átvitel. Ezért van a \texttt{benchmark\_\allowbreak zero\_\allowbreak copy}, ami egyszer foglalja le a puffert.
+  \item \textbf{9. Valós rendszerben hogyan kerülnénk el a buszos visszatöltést (S2MM) is?}\\
+\textit{Rövid válasz:} Közvetlen hardveres videó-adatúttal: például MIPI/HDMI bemenet -> AXI4-Stream \texttt{threshold\_\allowbreak axis} -> HDMI kimenet (vagy AXI VDMA triple-buffering).\\
+\textit{Háttér:} Ilyenkor a Python/CPU csak beállítja a küszöbértéket és statisztikát olvas, a képpixelek soha nem kerülnek át a Python memóriaterébe.
+  \item \textbf{10. Miért tűnik a 256$\times$256-os képen olyan jónak az OpenCV a Zero-Copy DMA-hoz képest?}\\
+\textit{Rövid válasz:} Két okból: (1) a \texttt{64 KB}-os kép befér az ARM \texttt{512 KB}-os L2 cache-ébe, (2) minden DMA indításnak van \textasciitilde{}150–400 \textmu s fix Linux driver és Python polling költsége.\\
+\textit{Háttér:} Kis adatnál ez a fix indulási idő nagyobb, mint maga az FPGA futási ideje (Amdahl-törvény). Nagyobb (\texttt{1024$\times$1024}, \texttt{1920$\times$1080}) képen a cache már nem elég, a driver-költség pedig eloszlik, így még a Zero-Copy DMA is gyorsabb lesz az OpenCV-nél (34 vs. 19 FPS).
+\end{itemize}
+\subsection*{\color{pynqBlue} C) XADC, Linux IIO, Python GIL és szoftveres kérdések}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{11. Honnan tudjuk, hogy pontos a hőmérséklet- és feszültségmérés?}\\
+\textit{Rövid válasz:} A Linux IIO driver közvetlenül a Zynq belső XADC blokkjából olvassa a nyers 12-bites értéket és a gyári kalibrációs \texttt{offset} / \texttt{scale} paramétereket.\\
+\textit{Háttér:} Nem külső becslésről van szó, hanem a szilíciumlapkán lévő dióda-szenzor méréséről (\texttt{(Raw + Offset) * Scale /\allowbreak  1000.0}).
+  \item \textbf{12. Miért multiprocessing-et használtál a CPU terheléshez, miért nem threading-et – és a monitorozáshoz miért jó a threading?}\\
+\textit{Rövid válasz:} A számítás-intenzív terhelést a Python GIL miatt csak \texttt{multiprocessing} tudja két ARM magra szétosztani; a monitorozás viszont I/O-intenzív (fél másodperces \texttt{sleep} + fájlolvasás), ahhoz könnyebb a \texttt{threading}.\\
+\textit{Háttér:} CPython-ban egy folyamaton belül egyszerre csak egy szál futtathat Python bájtkódot. A \texttt{mp.Process} külön Python-értelmezőt indít magonként.
+  \item \textbf{13. Hogyan működik a hűtőventilátor a kártyán?}\\
+\textit{Rövid válasz:} A PYNQ-Z2 kártyán nincs fizikai ventilátor; a műszerfalon egy szoftveres arányos (P) szabályozó szimulációja látható.\\
+\textit{Háttér:} 40 °C-ig 0\%, majd lineárisan nőve 55 °C-on éri el a 100\%-ot (\texttt{clamp((T - 40) * 100 /\allowbreak  15, 0, 100)}), demonstrálva a zárt körű hőfelügyeletet.
+  \item \textbf{14. Miért nem okoz többé RuntimeError: glyph num is out of range hibát a grafikon?}\\
+\textit{Rövid válasz:} Mert lecseréltem a nem szálbiztos \texttt{plt.show()}-t globális zár (\texttt{\_\allowbreak GLOBAL\_\allowbreak MPL\_\allowbreak LOCK}) alatti \texttt{FigureCanvasAgg} PNG-renderelésre, és a log skálán kivettem a \texttt{mathtext} formázást.\\
+\textit{Háttér:} A PYNQ-n lévő \texttt{matplotlib 3.1.2} C++ FreeType gyorsítótára összeomlik, ha két szál egyszerre rajzol. A javítás óta 4 párhuzamos szálon is hiba nélkül fut.
+\end{itemize}
+\subsection*{\color{pynqBlue} D) Bővítési és „mi lenne, ha...” kérdések}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{15. Egy bonyolultabb algoritmusnál (pl. Sobel élkeresés, Gauss-szűrő) mekkora lenne a gyorsulás?}\\
+\textit{Rövid válasz:} Drasztikusan nagyobb, akár 50–100$\times$ is a CPU-hoz képest!\\
+\textit{Háttér:} A küszöbözés a lehető legegyszerűbb pixelművelet (1 összehasonlítás/pixel), így a CPU még NEON-nal viszonylag gyors rajta. Egy 3$\times$3-as vagy 5$\times$5-ös konvolúciónál (9–25 szorzás+összeadás/pixel) a CPU munkája 10–25$\times$-ösére nő, míg az FPGA sorközelítő (line-buffer) segítségével ugyanúgy 1 órajel alatt képes kiszámolni, változatlan FPS mellett!
+\end{itemize}
+\end{document}

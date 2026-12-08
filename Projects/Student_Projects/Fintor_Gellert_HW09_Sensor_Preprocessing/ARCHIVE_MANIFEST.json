@@ -1,0 +1,258 @@
+{
+  "student": "Fintor Gellert",
+  "source_archive": "HW09_PojectWork.7z",
+  "archive_sha256": "eed5326bb54a01669c36671ce096ffbf9218c3eddc914e6a18feb9210a5a8f33",
+  "verified_date": "2026-12-08",
+  "original_file_count": 31,
+  "original_bytes": 12232618,
+  "files": [
+    {
+      "path": "docs/HW09_Projekt_Magyarazat_es_Eloadas.docx",
+      "archive_path": "HW09_PojectWork\\docs\\HW09_Projekt_Magyarazat_es_Eloadas.docx",
+      "bytes": 1147996,
+      "crc32": "E71EC189",
+      "sha256": "50c1e33549f30b63722337f54e52735a089667326f1f412cd90aed8b0ee0e682",
+      "git_blob_sha1": "85690e5b47e0e727c80674fd1da34424e38d791d"
+    },
+    {
+      "path": "docs/HW09_Projekt_Magyarazat_es_Eloadas.md",
+      "archive_path": "HW09_PojectWork\\docs\\HW09_Projekt_Magyarazat_es_Eloadas.md",
+      "bytes": 29169,
+      "crc32": "3FC452AB",
+      "sha256": "8b7110e14a282b258048f1d9cf909e8ffb7262e6350f11d474dde726edd9b764",
+      "git_blob_sha1": "827a283383ce1b04e60196009b27aba6969b8c1c"
+    },
+    {
+      "path": "docs/HW09_Projekt_Magyarazat_es_Eloadas.pdf",
+      "archive_path": "HW09_PojectWork\\docs\\HW09_Projekt_Magyarazat_es_Eloadas.pdf",
+      "bytes": 1172360,
+      "crc32": "02FF0901",
+      "sha256": "550b2f5a19bd114acc63d363d6808aedacfc1e88cb64e5a961c27c33363826ed",
+      "git_blob_sha1": "d8c5a2efb12b3f45f30e97c849a7e21ac6430b82"
+    },
+    {
+      "path": "docs/HW09_Projekt_Magyarazat_es_Eloadas.tex",
+      "archive_path": "HW09_PojectWork\\docs\\HW09_Projekt_Magyarazat_es_Eloadas.tex",
+      "bytes": 36264,
+      "crc32": "A7F802A8",
+      "sha256": "f00d45c197c111faf791fdd7abd1c4272de9ed0fb3151ada2ad08c3686d8642a",
+      "git_blob_sha1": "ed280498310a3a373deffa0ebcbddeff1e42f444"
+    },
+    {
+      "path": "hardware/build_hw09.tcl",
+      "archive_path": "HW09_PojectWork\\hardware\\build_hw09.tcl",
+      "bytes": 6957,
+      "crc32": "9F91EEAA",
+      "sha256": "5e6fd84fa214b3280f20da78f9e6c2eb0ad5e227fc143cdd928d21cf287ed766",
+      "git_blob_sha1": "7575ea98f113c331671abe5b37aba8b2b50c581a"
+    },
+    {
+      "path": "hardware/rtl/tb_threshold_axis.v",
+      "archive_path": "HW09_PojectWork\\hardware\\rtl\\tb_threshold_axis.v",
+      "bytes": 3114,
+      "crc32": "06C1FD9F",
+      "sha256": "f12c718435e26f4b40002351fba1a3e51e4e6ded71a4546a82669ed7ec639aac",
+      "git_blob_sha1": "09456f738cbc10bb6ba060f0b0aaa574b54a6568"
+    },
+    {
+      "path": "hardware/rtl/threshold_axis.v",
+      "archive_path": "HW09_PojectWork\\hardware\\rtl\\threshold_axis.v",
+      "bytes": 3437,
+      "crc32": "04BFDA47",
+      "sha256": "0b0d6d59c24dcbf202f11de53e7796c4fba56201cf432a59807e8f6de811282e",
+      "git_blob_sha1": "12c16ae81d420cd9aaeb945a90d4e4fda1860fc5"
+    },
+    {
+      "path": "images/scene_256.png",
+      "archive_path": "HW09_PojectWork\\images\\scene_256.png",
+      "bytes": 37863,
+      "crc32": "366EDEA2",
+      "sha256": "a7835e7eebed4f70aaad98f1582c3e34ff57f7f1f8562a933e57d0b7ec3f99fb",
+      "git_blob_sha1": "68326679186796a8d70439e5b41dab817c47653f"
+    },
+    {
+      "path": "notebooks/hw09_benchmark_log.csv",
+      "archive_path": "HW09_PojectWork\\notebooks\\hw09_benchmark_log.csv",
+      "bytes": 10855,
+      "crc32": "14745D01",
+      "sha256": "0f2c3beaa5f5b4ce32319e0914c72b9d80711ba498127791282e4adb57de91af",
+      "git_blob_sha1": "b8989f7c8327b70303fc162ba118cc56f8b58ada"
+    },
+    {
+      "path": "notebooks/HW09_FPGA_Sensor_Data_Preprocessing.ipynb",
+      "archive_path": "HW09_PojectWork\\notebooks\\HW09_FPGA_Sensor_Data_Preprocessing.ipynb",
+      "bytes": 82131,
+      "crc32": "31EB6668",
+      "sha256": "5aaf60a28175f80cf96fd55ae736b0f50d9d0ae72d90d396fdb0553c84186aa5",
+      "git_blob_sha1": "22722adf118c422fbd03c18f8f971e3214c11f89"
+    },
+    {
+      "path": "notebooks/HW09_FPGA_Sensor_Data_Preprocessing_HU.ipynb",
+      "archive_path": "HW09_PojectWork\\notebooks\\HW09_FPGA_Sensor_Data_Preprocessing_HU.ipynb",
+      "bytes": 83947,
+      "crc32": "FA5D3B2A",
+      "sha256": "a9b6d1e9e693a341be72bdb452b308be264f30957748e29c18864763128390f0",
+      "git_blob_sha1": "6779b8e1545215abd4db19ad20e790b79f84323c"
+    },
+    {
+      "path": "overlays/hw09_accelerator.bit",
+      "archive_path": "HW09_PojectWork\\overlays\\hw09_accelerator.bit",
+      "bytes": 4045676,
+      "crc32": "1DB6BD61",
+      "sha256": "ab806bba3c186ea15fac670b4d4aa0626ae66c54eb8de071e4375ee0b390d0d4",
+      "git_blob_sha1": "7c1017a2f553c29391b95bdd85a0c6e950514f91"
+    },
+    {
+      "path": "overlays/hw09_accelerator.hwh",
+      "archive_path": "HW09_PojectWork\\overlays\\hw09_accelerator.hwh",
+      "bytes": 335844,
+      "crc32": "4F0DF4BE",
+      "sha256": "d632bd6c18957f1457282eb517a35089c00621ddec64f0a7300607fe885e4350",
+      "git_blob_sha1": "72b1079e2c1f76dd989bbdc3fbfffa469fe83014"
+    },
+    {
+      "path": "presentation/figures/extracted_cell15_1.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\extracted_cell15_1.png",
+      "bytes": 58306,
+      "crc32": "9DA1F51C",
+      "sha256": "634551662911aa8a8d22b94d0cfb07055e1b8cd2f0038e46ff73455fb63874db",
+      "git_blob_sha1": "aa3d4a70c88e10f2dab69e249048936792695048"
+    },
+    {
+      "path": "presentation/figures/hw09_benchmark_log.csv",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\hw09_benchmark_log.csv",
+      "bytes": 2252,
+      "crc32": "10E6B191",
+      "sha256": "a2b04233d2f2c7545578d87777d6fe261a5a3120f0c7e68795f1be812c2b4097",
+      "git_blob_sha1": "15814447710838b19d3458b96b90040650d411c4"
+    },
+    {
+      "path": "presentation/figures/hw09_sw_vs_hw_report.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\hw09_sw_vs_hw_report.png",
+      "bytes": 528317,
+      "crc32": "5727F0DF",
+      "sha256": "6104f17a520477ba2142e04561e918d3d3ae7d922f9b4c36c05620a0faa78e37",
+      "git_blob_sha1": "dc4e1772880faf11ae7c60774dd5939106b8eaea"
+    },
+    {
+      "path": "presentation/figures/panel_breakdown.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\panel_breakdown.png",
+      "bytes": 102751,
+      "crc32": "81BA161C",
+      "sha256": "9567554324bc72398656a7ce4a7fc52d37d26bc74225fc57742848e0ca7e8e71",
+      "git_blob_sha1": "abc9ced84f3940a44a06b29985aa83c2b40caebb"
+    },
+    {
+      "path": "presentation/figures/panel_scaling.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\panel_scaling.png",
+      "bytes": 159847,
+      "crc32": "ECC46689",
+      "sha256": "c63d45cfe5627ca6de2fdb6a2e24804b53c67602098c18ba1588f39470eb6d8c",
+      "git_blob_sha1": "7bf1e21079390d43dcecb455031b2994eb77446a"
+    },
+    {
+      "path": "presentation/figures/panel_sw_vs_hw.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\panel_sw_vs_hw.png",
+      "bytes": 106990,
+      "crc32": "FD926EB8",
+      "sha256": "fac06c12450365432ae3df5feab21cfe204fa1dd2b0566ffa82961b64c9119f6",
+      "git_blob_sha1": "8999ed33370a07302ed2f860e115fe2bf7ff1639"
+    },
+    {
+      "path": "presentation/figures/panel_thermal.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\panel_thermal.png",
+      "bytes": 142334,
+      "crc32": "8D8B1627",
+      "sha256": "4175d9cb5af75a5af83bb8027cbf9d30633cd2e857c51d753881bbb2e6f54639",
+      "git_blob_sha1": "424b58eba94f175c7695bba8ddbdf89bf86e2791"
+    },
+    {
+      "path": "presentation/figures/pixel_preview.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures\\pixel_preview.png",
+      "bytes": 371035,
+      "crc32": "FC9FF68E",
+      "sha256": "293743e701a6f5f905089dde9000e10867f04bd5a680425e683af7918b815cbb",
+      "git_blob_sha1": "7f6265b38ed95a675b965115c5b3ac361652929b"
+    },
+    {
+      "path": "presentation/figures_en/panel_breakdown_en.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures_en\\panel_breakdown_en.png",
+      "bytes": 91728,
+      "crc32": "93DF915F",
+      "sha256": "a1af3968b80dd3dfb3aba5c4c246412108b459c5ac0f36fc3746359a3d755ae9",
+      "git_blob_sha1": "ff96f83add08fc43ce934c0fc0e0000256b3624a"
+    },
+    {
+      "path": "presentation/figures_en/panel_sw_vs_hw_en.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures_en\\panel_sw_vs_hw_en.png",
+      "bytes": 102797,
+      "crc32": "1DDFD6E3",
+      "sha256": "68ebb5ae1a55ad2f8672422bbd729f72c8698880d28445ebd92f3b7fc9637c47",
+      "git_blob_sha1": "153c5c5acf858c8cd7ff197b7798e136d187c2b8"
+    },
+    {
+      "path": "presentation/figures_en/panel_thermal_en.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures_en\\panel_thermal_en.png",
+      "bytes": 104877,
+      "crc32": "8BA475DA",
+      "sha256": "c6bc8312e4c55b564dd902a521481308e8a66f57fb693f06084342d3d77197de",
+      "git_blob_sha1": "b0de9381bab064dab36888ad4d44f26fb6054af3"
+    },
+    {
+      "path": "presentation/figures_en/pixel_preview_en.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures_en\\pixel_preview_en.png",
+      "bytes": 369692,
+      "crc32": "917F5103",
+      "sha256": "eb0f97e756afd3823ec75858b058e215fd67763e77a71b12b443390216a5b144",
+      "git_blob_sha1": "7210267e3298d2aa91603b5d604302a8bc4747ba"
+    },
+    {
+      "path": "presentation/figures_en/thermal_vcc_en.png",
+      "archive_path": "HW09_PojectWork\\presentation\\figures_en\\thermal_vcc_en.png",
+      "bytes": 214640,
+      "crc32": "96B344ED",
+      "sha256": "b13533cae299ee9a977431853e0057ecda9e98f81cdc842c3d1d0fc9b107e87c",
+      "git_blob_sha1": "0e33fcdb24304ad6d98cf15a3389902cfd9ccb7a"
+    },
+    {
+      "path": "presentation/HW09_eloadas.pdf",
+      "archive_path": "HW09_PojectWork\\presentation\\HW09_eloadas.pdf",
+      "bytes": 1372747,
+      "crc32": "D8BF0228",
+      "sha256": "527f1bac0828bb9e1ad18b01c7e210a4e7c79d9a841f2bda3a67ae4a6e42525b",
+      "git_blob_sha1": "3d83459fdb3e135e7e259c1e851e68cb670cb818"
+    },
+    {
+      "path": "presentation/HW09_eloadas.tex",
+      "archive_path": "HW09_PojectWork\\presentation\\HW09_eloadas.tex",
+      "bytes": 19836,
+      "crc32": "84B3BEB7",
+      "sha256": "59e5eae572ab434a4f8e2a36a65262d113c32fcd0503940d4021b39276dfcddf",
+      "git_blob_sha1": "b4b8f46023ed9ef0fcadac6ec6f56d1fac6f7e79"
+    },
+    {
+      "path": "presentation/HW09_presentation_EN.pdf",
+      "archive_path": "HW09_PojectWork\\presentation\\HW09_presentation_EN.pdf",
+      "bytes": 1459563,
+      "crc32": "2B1A0B11",
+      "sha256": "6390800aee4f6c8ef8dcaaff35dfe924c91d3c1f0fd251fe9add5cf7d16a54ac",
+      "git_blob_sha1": "d31d5030aeb085bc6c90502698b3d52eb50be954"
+    },
+    {
+      "path": "presentation/HW09_presentation_EN.tex",
+      "archive_path": "HW09_PojectWork\\presentation\\HW09_presentation_EN.tex",
+      "bytes": 19160,
+      "crc32": "2255A5CB",
+      "sha256": "2ce61757004d73e3f542903b1e84fc9551c8c7abcc70f96e3576bfb39f3813a8",
+      "git_blob_sha1": "c6916f5ac6e2a98553d10d72fb6eb0ac9e0ebd94"
+    },
+    {
+      "path": "tools/dma_threshold.py",
+      "archive_path": "HW09_PojectWork\\tools\\dma_threshold.py",
+      "bytes": 10133,
+      "crc32": "1B9E45DC",
+      "sha256": "e6c736a4fa9f103072a788e47377ca280dbefb8cb170a5bb2d5713c48c8c9db9",
+      "git_blob_sha1": "9269f7976ed93300ed69b6f1bc0e11d3bf5b57bd"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc, backgrounds}
+
+% Modern color palette
+\definecolor{pynqNavy}{RGB}{20,45,85}
+\definecolor{pynqBlue}{RGB}{37,99,235}
+\definecolor{pynqGreen}{RGB}{22,163,74}
+\definecolor{pynqAmber}{RGB}{217,119,6}
+\definecolor{pynqRed}{RGB}{220,38,38}
+\definecolor{pynqPurple}{RGB}{111,66,193}
+\definecolor{pynqBg}{RGB}{248,250,252}
+\definecolor{pynqGray}{RGB}{71,85,105}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=pynqNavy}
+\setbeamercolor{palette primary}{bg=pynqNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=pynqBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=pynqNavy!85!black,fg=white}
+\setbeamercolor{frametitle}{bg=pynqNavy,fg=white}
+\setbeamercolor{title}{bg=pynqNavy,fg=white}
+\setbeamercolor{block title}{bg=pynqNavy!90!white,fg=white}
+\setbeamercolor{block body}{bg=pynqBg,fg=black}
+\setbeamercolor{block title example}{bg=pynqGreen!85!black,fg=white}
+\setbeamercolor{block body example}{bg=pynqGreen!7!white,fg=black}
+\setbeamercolor{block title alerted}{bg=pynqRed!85!black,fg=white}
+\setbeamercolor{block body alerted}{bg=pynqRed!7!white,fg=black}
+
+\beamertemplatenavigationsymbolsempty
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.42\paperwidth,ht=2.4ex,dp=1ex,left,leftskip=1em]{palette tertiary}%
+      \usebeamerfont{author in head/foot}HW-09 -- FPGA Sensor Data Preprocessing
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.38\paperwidth,ht=2.4ex,dp=1ex,center]{palette secondary}%
+      \usebeamerfont{title in head/foot}PYNQ-Z2 (Zynq-7020)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,right,rightskip=1em]{palette primary}%
+      \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}%
+  }\vskip0pt%
+}
+
+\graphicspath{{figures_en/}{figures/}}
+
+\title[HW-09: FPGA Acceleration \& XADC]{\textbf{HW-09: FPGA Sensor Data Preprocessing\\and Heterogeneous Benchmarking}}
+\subtitle{Real-Time XADC Telemetry and AXI4-Stream Image Thresholding vs. ARM CPU on PYNQ-Z2}
+\author{PYNQ Project Work}
+\institute{TUL PYNQ-Z2 (Xilinx Zynq-7020 SoC -- \texttt{xc7z020clg400-1})}
+\date{2026}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: TITLE SLIDE
+% ==============================================================================
+\begin{frame}
+  \titlepage
+  \vspace{-0.5cm}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[draw=pynqNavy!40, fill=pynqBg, rounded corners=4pt, inner sep=5pt, font=\scriptsize, text width=0.90\textwidth, align=center] {
+        \textbf{Platform:} ARM Cortex-A9 Dual-Core (650 MHz) + Artix-7 FPGA (100 MHz)
+        \quad|\quad \textbf{Stack:} Vivado 2022.2, PYNQ 3.0.1, Python, OpenCV, Matplotlib
+      };
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: OBJECTIVES & ZYNQ-7020 ARCHITECTURE (TIKZ)
+% ==============================================================================
+\begin{frame}{Objectives and Zynq-7020 Heterogeneous Architecture}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Two Core Project Pillars}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{XADC Physical Telemetry:} Real-time die temperature and \texttt{VCCINT} monitoring via Linux IIO, P-fan simulation, and CSV logging.
+          \item \textbf{SW vs. HW Image Processing:} Comparing ARM CPU (\texttt{NumPy}, \texttt{OpenCV}) against an FPGA RTL accelerator (\texttt{threshold\_axis.v}).
+        \end{itemize}
+      \end{block}
+      \vspace{0.08cm}
+      \begin{exampleblock}{Why Two Separate AXI Buses?}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{M\_AXI\_GP0 (AXI4-Lite):} Low-bandwidth control registers (DMA start, 8-bit threshold value).
+          \item \textbf{S\_AXI\_HP0 (AXI HP):} High-speed direct DDR3 memory streaming without CPU pixel-copying.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        scale=0.84, transform shape,
+        node distance=0.4cm and 0.45cm,
+        box/.style={draw=pynqNavy, rounded corners=3pt, fill=white, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.75cm},
+        ip/.style={draw=pynqBlue, rounded corners=3pt, fill=pynqBlue!8, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.8cm},
+        rtl/.style={draw=pynqGreen!80!black, rounded corners=3pt, fill=pynqGreen!12, align=center, font=\scriptsize\bfseries, inner sep=5pt, minimum height=0.9cm},
+        ctrl/.style={->, >=Latex, thick, pynqAmber},
+        data/.style={->, >=Latex, very thick, pynqBlue},
+        stream/.style={->, >=Latex, very thick, pynqGreen!80!black}
+      ]
+        \node[box, minimum width=6.6cm, fill=pynqNavy!6] (ps) {\textbf{PS -- Processing System}\\ARM Cortex-A9 (650 MHz) + 512 MB DDR3 + Linux IIO (XADC)};
+
+        \node[ip, below left=0.65cm and -2.2cm of ps, minimum width=2.4cm] (gpio) {\texttt{threshold\_gpio}\\(8-bit threshold)};
+        \node[ip, below right=0.65cm and -2.3cm of ps, minimum width=2.9cm] (dma) {\texttt{axi\_dma\_0}\\MM2S $\leftrightarrow$ S2MM};
+
+        \node[rtl, below=1.05cm of dma, minimum width=4.8cm] (core) {\texttt{threshold\_axis\_0} (100 MHz)\\4 pixels / clock (32-bit AXI4-Stream)};
+
+        \begin{scope}[on background layer]
+          \node[draw=pynqGreen!60!black, dashed, rounded corners=5pt, fill=pynqBg, fit=(gpio)(dma)(core), inner sep=8pt, label={[font=\scriptsize\bfseries, text=pynqGreen!70!black]below:PL -- Artix-7 FPGA Fabric (100 MHz FCLK\_CLK0)}] {};
+        \end{scope}
+
+        \draw[ctrl] ([xshift=-1.6cm]ps.south) -- node[left, font=\tiny, text=pynqAmber!90!black]{\texttt{GP0}} (gpio.north);
+        \draw[ctrl] ([xshift=0.3cm]ps.south) -- node[left, font=\tiny, text=pynqAmber!90!black]{\texttt{AXI-Lite}} ([xshift=-0.8cm]dma.north);
+        \draw[<->, >=Latex, very thick, pynqBlue] ([xshift=1.9cm]ps.south) -- node[right, font=\tiny, text=pynqBlue]{\texttt{HP0 (DDR3)}} ([xshift=0.8cm]dma.north);
+
+        \draw[ctrl] (gpio.south) |- node[pos=0.25, left, font=\tiny, text=pynqAmber!90!black]{\texttt{threshold[7:0]}} ([yshift=0.12cm]core.west);
+        \draw[stream] ([xshift=-0.9cm]dma.south) -- node[left, font=\tiny, text=pynqGreen!75!black]{MM2S (\texttt{S\_AXIS})} ([xshift=-0.9cm]core.north);
+        \draw[stream] ([xshift=0.9cm]core.north) -- node[right, font=\tiny, text=pynqGreen!75!black]{S2MM (\texttt{M\_AXIS})} ([xshift=0.9cm]dma.south);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: RTL ARCHITECTURE + PIXEL VERIFICATION
+% ==============================================================================
+\begin{frame}{FPGA Core (\texttt{threshold\_axis.v}) Design and Pixel-Exact Verification}
+  \begin{center}
+    \begin{tikzpicture}[
+      scale=0.80, transform shape,
+      px/.style={draw=pynqNavy, fill=pynqBlue!10, minimum width=1.10cm, minimum height=0.48cm, font=\scriptsize},
+      cmp/.style={draw=pynqGreen!75!black, fill=pynqGreen!12, rounded corners=2pt, minimum width=1.10cm, minimum height=0.48cm, font=\scriptsize},
+      reg/.style={draw=pynqPurple, fill=pynqPurple!10, rounded corners=3pt, minimum width=5.1cm, minimum height=0.60cm, font=\scriptsize\bfseries},
+      arr/.style={->, >=Latex, semithick}
+    ]
+      \node[font=\scriptsize\bfseries, text=pynqNavy, anchor=east] at (-3.45, 0.72) {32-bit \texttt{S\_AXIS\_TDATA}:};
+      \foreach \i/\b in {0/[7:0], 1/[15:8], 2/[23:16], 3/[31:24]} {
+        \node[px] (p\i) at (-2.65 + \i*1.25, 0.72) {$P_\i$ \tiny\b};
+        \node[cmp] (c\i) at (-2.65 + \i*1.25, -0.05) {$\ge \text{th}$?};
+        \draw[arr] (p\i.south) -- (c\i.north);
+      }
+      \node[reg] (reg) at (-0.77, -0.92) {1-deep elastic output register (\texttt{output\_data}, \texttt{TLAST}, \texttt{TKEEP})};
+      \foreach \i in {0,1,2,3} {
+        \draw[arr] (c\i.south) -- (c\i.south |- reg.north);
+      }
+      \node[draw=pynqAmber, fill=pynqAmber!10, rounded corners=3pt, font=\scriptsize, align=left, inner sep=5pt, anchor=west] at (2.85, 0.05) {
+        \textbf{Key Design Rules:}\\
+        $\bullet$ \texttt{s\_axis\_tready = !output\_valid || m\_axis\_tready}\\
+        $\bullet$ 4 px/clock @ 100 MHz $\Rightarrow$ \textbf{400 MPixels/s} peak\\
+        $\bullet$ Start \texttt{S2MM} before \texttt{MM2S} so \texttt{TLAST} is never missed!
+      };
+    \end{tikzpicture}
+  \end{center}
+  \vspace{-0.2cm}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.82\textwidth, height=0.42\textheight, keepaspectratio]{pixel_preview_en.png}
+  \end{figure}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: XADC TELEMETRY & PYTHON GIL
+% ==============================================================================
+\begin{frame}{XADC Telemetry, Linux IIO, and Bypassing the Python GIL}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.53\textwidth}
+      \centering
+      \includegraphics[width=\textwidth, height=0.45\textheight, keepaspectratio]{panel_thermal_en.png}\\[0.08cm]
+      \includegraphics[width=\textwidth, height=0.31\textheight, keepaspectratio]{thermal_vcc_en.png}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{IIO Calibration \& P-Controller}
+        \scriptsize
+        \begin{itemize}
+          \item Linux \texttt{/sys/bus/iio/devices/iio:device0}:\\
+            $T\,[^{\circ}\text{C}] = \frac{(\text{Raw} + \text{Offset}) \times \text{Scale}}{1000.0}$
+          \item Virtual P-cooling ($40\,^\circ\text{C}\!\to\!0\%$, $55\,^\circ\text{C}\!\to\!100\%$) and 2 s thermal derivative ($dT/dt$).
+          \item \textbf{Real Measurement (86 samples, 953.4 s):}\\
+            $T \in [45.16;\, 48.60]\,^\circ\text{C}$, $\overline{T} = 46.84\,^\circ\text{C}$,
+            $\texttt{VCCINT} \in [1.0254;\, 1.0276]\,\text{V}$.
+        \end{itemize}
+      \end{block}
+      \vspace{0.04cm}
+      \begin{alertblock}{Why \texttt{multiprocessing} instead of \texttt{threading}?}
+        \scriptsize
+        \begin{itemize}
+          \item The \textbf{Python GIL} restricts threads to a single ARM core ($50\%$ load).
+          \item 2 OS processes (\texttt{500x500} \texttt{float32} matrix multiply) saturate both cores to 100\% $\Rightarrow$ rapid thermal spike ($48.60\,^\circ\text{C}$, 6 warnings).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: WHY DID HARDWARE LOOK SLOW OVER THE BUS? (3 LAYERS)
+% ==============================================================================
+\begin{frame}{Why Did Hardware Look Slow Over the Bus? -- Three Timing Layers}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}[
+        layer/.style={draw=pynqNavy, rounded corners=3pt, text width=6.1cm, align=left, font=\scriptsize, inner sep=5pt}
+      ]
+        \node[layer, fill=pynqGreen!14, draw=pynqGreen!80!black] (l1) at (0, 2.3) {
+          \textbf{1. Pure FPGA Core (No Bus Return Overhead)}\\
+          $t_{\text{FPGA}} = \frac{N_{\text{pixels}}/4 + 1}{100\text{ MHz}} \;\Rightarrow\;$ \textbf{5.184 ms} (0.4\%) @ 1080p\\
+          Deterministic hardware cycles, zero OS jitter.
+        };
+        \node[layer, fill=pynqAmber!14, draw=pynqAmber] (l2) at (0, 0.85) {
+          \textbf{2. Zero-Copy AXI DMA (Pre-allocated Buffers)}\\
+          DMA transfer + Linux driver wait: \textbf{24.524 ms} (1.8\%)\\
+          Fixed per-transaction driver/MMIO startup overhead.
+        };
+        \node[layer, fill=pynqRed!12, draw=pynqRed] (l3) at (0, -0.65) {
+          \textbf{3. Full End-to-End (\texttt{process()} call)}\\
+          \texttt{pynq.allocate()} + \texttt{memcpy} in/out: \textbf{1349.264 ms} (\textbf{97.8\%!})\\
+          Per-frame CMA memory allocation is the dominant bottleneck!
+        };
+      \end{tikzpicture}
+      \vspace{0.15cm}
+      \begin{exampleblock}{Engineering Takeaway}
+        Production FPGA vision pipelines stream through pre-allocated ring buffers or direct sensor-to-HDMI paths -- never allocating CMA memory per frame in Python!
+      \end{exampleblock}
+    \end{column}
+
+    \begin{column}{0.51\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{panel_breakdown_en.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: SW CPU VS. HW FPGA PERFORMANCE (1920x1080)
+% ==============================================================================
+\begin{frame}{SW vs. HW Performance Comparison (1920$\times$1080 Full HD)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.53\textwidth}
+      \centering
+      \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{panel_sw_vs_hw_en.png}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \vspace{-0.15cm}
+      \begin{table}
+        \centering
+        \scriptsize
+        \begin{tabular}{@{}lrrr@{}}
+          \toprule
+          \textbf{Implementation} & \textbf{FPS} & \textbf{vs. OpenCV} & \textbf{vs. NumPy} \\
+          \midrule
+          SW CPU (NumPy) & 4 & 0.2$\times$ & 1.0$\times$ \\
+          SW CPU (OpenCV) & 19 & 1.0$\times$ & 4.8$\times$ \\
+          \midrule
+          \textbf{HW FPGA (Pure Core)} & \textbf{193} & \textbf{10.2$\times$} & \textbf{48.3$\times$} \\
+          HW + DMA (Zero-Copy) & 34 & 1.8$\times$ & 8.5$\times$ \\
+          HW Full (Alloc+Bus) & 1 & 0.04$\times$ & 0.2$\times$ \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+      \vspace{-0.1cm}
+      \begin{block}{Key Observations}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Pure FPGA Core} achieves \textbf{10.2$\times$ speedup} over vectorized C++ OpenCV (ARM NEON) and \textbf{48.3$\times$} over NumPy.
+          \item Even \textbf{Zero-Copy DMA} (34 FPS) outperforms OpenCV (19 FPS) while keeping ARM CPU cores idle.
+          \item Isolating bus/allocation overhead exposes the true PL accelerator throughput.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: RESOLUTION SCALING & CPU CACHE EFFECTS
+% ==============================================================================
+\begin{frame}{Resolution Scaling ($256\times256 \to 1920\times1080$) and CPU Cache Effects}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{panel_scaling.png}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Scaling vs. Image Size}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Small Frames ($256\times256 = 64\text{ KB}$):}
+            \begin{itemize}
+              \item Fits completely inside the ARM \textbf{512 KB L2 cache}.
+              \item Pure FPGA time: \textbf{163.85\,\textmu s} ($\approx \textbf{6,103 FPS}$).
+              \item Fixed DMA driver latency dominates Zero-Copy transfers on tiny frames.
+            \end{itemize}
+          \item \textbf{Large Frames ($1024\times1024 \to 1920\times1080$, 1--2 MB):}
+            \begin{itemize}
+              \item Frame \textbf{exceeds CPU L2 cache}, exposing DDR3 bandwidth limits on ARM.
+              \item Driver overhead amortizes over $2\text{ MB}$ while FPGA maintains steady \textbf{400 MB/s} streaming!
+            \end{itemize}
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: FULL SYNCHRONIZED DASHBOARD
+% ==============================================================================
+\begin{frame}{Synchronized Bilingual Interactive Benchmark Dashboard}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.61\textwidth}
+      \centering
+      \includegraphics[width=\textwidth, height=0.73\textheight, keepaspectratio]{hw09_sw_vs_hw_report.png}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{block}{Software \& Visualization Upgrades}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Bilingual Sync:} Feature-identical English and Hungarian educational notebooks.
+          \item \textbf{Thread-Safe Rendering:} \texttt{FigureCanvasAgg} + \texttt{\_GLOBAL\_MPL\_LOCK} + PNG display (eliminates \texttt{matplotlib 3.1.2} multi-thread FreeType crashes).
+          \item \textbf{Live Plot Toggles:} Switch \emph{Bus/DMA Overhead}, \emph{FPS / ms}, and \emph{Linear / Log} scale without re-running benchmarks.
+          \item \textbf{Automated Export:} 200 DPI PNG report + CSV thermal telemetry analysis.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: SUMMARY & FUTURE WORK
+% ==============================================================================
+\begin{frame}{Summary and Engineering Conclusions}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Key Results (Real PYNQ-Z2 Measurements)}
+        \begin{enumerate}
+          \item \textbf{Bit-Exact Verification:} 0 pixel differences between CPU reference and AXI4-Stream FPGA core.
+          \item \textbf{10.2$\times$ -- 48.3$\times$ Speedup (1080p):} Pure FPGA \textbf{193 FPS} vs. OpenCV 19 FPS and NumPy 4 FPS.
+          \item \textbf{Bottleneck Quantified:} In End-to-End mode, \textbf{97.8\%} is CMA allocation/copy and only \textbf{0.4\%} is FPGA compute.
+          \item \textbf{Thermal Impact Confirmed:} Dual-core CPU stress heated the die to $48.60\,^\circ\text{C}$, while FPGA runs remained cool with minimal CPU load.
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Future Extensions}
+        \begin{itemize}
+          \item \textbf{AXI VDMA / Ring Buffers:} Continuous zero-copy video streaming without per-frame Python allocations.
+          \item \textbf{Direct Sensor $\to$ FPGA $\to$ HDMI Path:} Keep pixels inside PL/DDR without host round-trips.
+          \item \textbf{Multi-Stage RTL Pipeline:} Chain Sobel edge detection, Gaussian blur, or morphological filters directly in AXI4-Stream at zero FPS penalty!
+        \end{itemize}
+      \end{block}
+      \vspace{0.15cm}
+      \centering
+      \textbf{\color{pynqNavy}Thank you for your attention!}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
