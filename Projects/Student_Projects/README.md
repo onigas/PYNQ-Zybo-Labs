@@ -19,10 +19,23 @@ Each project is credited to its original author. Original files are intended to 
 
 The first four GitHub submissions contain all **825/825 tracked source files**, verified on 2026-12-08 against the pinned source commits in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). All 11 previously archived student files were already byte-identical; 814 missing files were added. Existing ARCHIVE_PROVENANCE.md files are unchanged. Additional student projects may be added. Verification establishes archive integrity, not hardware functionality. See [IMPORT_VERIFICATION.md](IMPORT_VERIFICATION.md) for permissions, sensitive-file findings, and size checks.
 
-Papp Adam's ZIP submission adds **15/15 original files**, verified against the supplied archive on 2026-12-08. The collection now contains **871 original student-submission files across six projects**, excluding archive metadata. See its [manifest](Papp_Adam_HW06_Sobel/ARCHIVE_MANIFEST.json) and [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md).
+Papp Adam's ZIP submission adds **15/15 original files**, verified against the supplied archive on 2026-12-08. Before the supplementary presentations received on 2026-12-09, the collection contained **871 original student-submission files across six projects**, excluding archive metadata. See its [manifest](Papp_Adam_HW06_Sobel/ARCHIVE_MANIFEST.json) and [provenance](Papp_Adam_HW06_Sobel/ARCHIVE_PROVENANCE.md).
 
 Fintor Gellert's 7z submission adds **31/31 original files**, verified on 2026-12-08. Its outer archive folder was replaced by the student project directory; all internal paths and original bytes are preserved. See [provenance](Fintor_Gellert_HW09_Sensor_Preprocessing/ARCHIVE_PROVENANCE.md) and [manifest](Fintor_Gellert_HW09_Sensor_Preprocessing/ARCHIVE_MANIFEST.json).
 
 ## Runtime resource additions
 
 On 2026-12-08, eight additional hardware-file copies were added: four Lab06 files for Horvath, two Lab06 files for Makar, and two FIR files beside Mashalov's notebook. These are separate from the 871 original submission files. All original student files, provenance records, and original import manifests are unchanged. See [RUNTIME_RESOURCES_MANIFEST.json](RUNTIME_RESOURCES_MANIFEST.json) for source commits and SHA-256 hashes, and each project's RUNTIME_SETUP.md for launch instructions. Path/integrity verification does not establish successful hardware execution.
+
+## Presentation coverage — verified 2026-12-09
+
+All six students now have a separate presentation. The two supplementary PowerPoint files were supplied by the instructor and copied unchanged; their hashes are recorded in [PRESENTATION_IMPORT_MANIFEST.json](PRESENTATION_IMPORT_MANIFEST.json). Earlier import manifests remain historical records of the initial submissions. These two additions bring the student-submitted file count from 871 to **873**, excluding archive metadata and the eight additional runtime-resource copies.
+
+| Student | Presentation | Slides / pages |
+| --- | --- | ---: |
+| Horváth Alpár | [PowerPoint (English)](Horvath_Alpar_Matrix_Operations/Matrix%20Operations%20Accelerator%20%28Project%29_English.pptx) | 9 |
+| Karacs Dávid | [PowerPoint](Karacs_David_Music_Visualizer/Real-Time%20Spectrum%20Analyzer%20on%20Zybo%20and%20PYNQ-Z2.pptx) | 13 |
+| Mashalov Rasulbek | [PowerPoint](Mashalov_Rasulbek_FIR_Accelerator/fir_ppt_final.pptx) | 18 |
+| Makár Péter | [PowerPoint](Makar_Peter_HW01_Calibration/HW01_prezentacio.pptx) | 5 |
+| Papp Adam | [PDF](Papp_Adam_HW06_Sobel/HW06_Presentation.pdf) | 13 |
+| Fintor Gellert | [English PDF](Fintor_Gellert_HW09_Sensor_Preprocessing/presentation/HW09_presentation_EN.pdf), [Hungarian PDF](Fintor_Gellert_HW09_Sensor_Preprocessing/presentation/HW09_eloadas.pdf); LaTeX sources included | 9 each |

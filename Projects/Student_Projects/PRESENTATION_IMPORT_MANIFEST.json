@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "files": [
+    {
+      "student_directory": "Mashalov_Rasulbek_FIR_Accelerator",
+      "filename": "fir_ppt_final.pptx",
+      "source": "Supplementary presentation supplied by the instructor",
+      "received_date": "2026-12-09",
+      "bytes": 1039140,
+      "slides": 18,
+      "sha256": "073a08d7f2bfba714783fbbc9eaf9dc2f841287d9ea9a5195852b8fcf9ed217e",
+      "git_blob_sha1": "53455378ebdfe6a9d81e0af7243ccb7fb99479b2"
+    },
+    {
+      "student_directory": "Horvath_Alpar_Matrix_Operations",
+      "filename": "Matrix Operations Accelerator (Project)_English.pptx",
+      "source": "Supplementary presentation supplied by the instructor",
+      "received_date": "2026-12-09",
+      "bytes": 1000758,
+      "slides": 9,
+      "sha256": "5c9b8735b83c8719173704542b10389734df2d13e19b1016476dc18cc4abfa54",
+      "git_blob_sha1": "32a7ed7d41ab5bc78a11ab3514f6cf2fa648f241"
+    }
+  ]
+}
